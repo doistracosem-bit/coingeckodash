@@ -52,7 +52,23 @@ th{text-align:left;color:var(--mut);font-size:12px;font-weight:700;padding:8px 6
 .res{margin-top:14px;font-size:18px}
 #sch{height:200px;margin-top:12px;display:none}
 .note{margin-top:14px;color:var(--mut);font-size:12px}
-@media(max-width:900px){.g3{grid-template-columns:1fr}.top h1{font-size:17px}.back span{display:none}}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;max-width:1180px;margin:0 auto;padding:40px 18px 30px}
+.hero h2{font-size:clamp(30px,5vw,54px);line-height:1.08;margin:0 0 16px;font-weight:800;letter-spacing:-.02em}
+.hero h2 em{font-style:normal;background:linear-gradient(90deg,#4bcc00,#ffe866);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);font-size:17px;max-width:520px}
+.hero .qa{margin-top:22px}.hero .btn{padding:13px 22px;font-size:15px}
+.mock{border:1px solid var(--line);border-radius:20px;background:var(--card);padding:18px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.mock .big{font-size:34px}.mock .bars{display:flex;gap:6px;align-items:flex-end;height:90px;margin-top:14px}.mock .bars i{flex:1;background:linear-gradient(180deg,var(--acc),var(--acc2));border-radius:6px 6px 0 0;opacity:.85}
+.mock .r{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line);margin-top:8px}
+.feat{max-width:1180px;margin:0 auto;padding:0 18px 50px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.feat .card b{display:block;margin-bottom:4px}
+#app{display:none}body.in #app{display:block}body.in #landing{display:none}
+dialog{border:1px solid var(--line);border-radius:20px;background:var(--side);color:var(--tx);padding:24px;width:min(400px,92vw)}
+dialog::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(4px)}
+dialog h3{margin:0 0 4px;font-size:20px}dialog .x{float:right;border:0;background:none;font-size:22px;color:var(--mut)}
+.who{display:none;align-items:center;gap:8px;font-weight:700;font-size:13px}body.in .who{display:flex}
+.who b{width:30px;height:30px;border-radius:50%;background:var(--acc);color:#04140e;display:grid;place-items:center}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.g3{grid-template-columns:1fr}.top h1{font-size:17px}.back span{display:none}}
 </style>
 </head>
 <body>
@@ -60,9 +76,39 @@ th{text-align:left;color:var(--mut);font-size:12px;font-weight:700;padding:8px 6
  <a class="logo" href="./" aria-label="CoinGecko"><img class="lg-d" src="assets/coingecko-on-dark.svg" alt="CoinGecko"><img class="lg-l" src="assets/coingecko-on-light.svg" alt="CoinGecko"></a>
  <h1>Minha carteira</h1>
  <span class="sp"></span>
+ <span class="who" id="who"><b id="wav">?</b><span id="wnm"></span><button class="btn" id="out" type="button" style="padding:6px 12px">Sair</button></span>
  <button class="ib2" id="theme" type="button" aria-label="Alternar tema" title="Alternar tema">◐</button>
  <a class="back" href="./">← <span>Voltar ao painel</span></a>
 </header>
+<div id="landing">
+ <section class="hero">
+  <div>
+   <h2>Monitore suas moedas com <em>Carteiras</em></h2>
+   <p>Seja para observar o mercado de criptomoedas ou para acompanhar de perto suas posições, a carteira é ideal para as suas necessidades. Entre ou crie uma conta para começar.</p>
+   <div class="qa"><button class="btn p" id="goIn" type="button">Rastrear carteira</button><button class="btn" id="goUp" type="button">Criar portfólio</button></div>
+   <div class="note">Demonstração: qualquer e-mail e senha funcionam, e nada é salvo como conta.</div>
+  </div>
+  <div class="mock" aria-hidden="true"><div class="sub">Saldo estimado</div><div class="big">US$ 24.580,00</div><div class="up">+US$ 1.230,40 (5,3%)</div>
+   <div class="bars"><i style="height:35%"></i><i style="height:48%"></i><i style="height:42%"></i><i style="height:60%"></i><i style="height:55%"></i><i style="height:78%"></i><i style="height:100%"></i></div>
+   <div class="r"><span>Bitcoin</span><span>62%</span></div><div class="r"><span>Ethereum</span><span>25%</span></div><div class="r"><span>Solana</span><span>13%</span></div></div>
+ </section>
+ <div class="feat">
+  <div class="card"><b>Posições em um só lugar</b><span class="sub">Registre compras e vendas e veja saldo e resultado.</span></div>
+  <div class="card"><b>Várias carteiras</b><span class="sub">Separe estratégias, como longo prazo e trading.</span></div>
+  <div class="card"><b>Simulador de cenários</b><span class="sub">Teste quanto um aporte teria rendido.</span></div>
+ </div>
+</div>
+<dialog id="dlg"><button class="x" id="dx" type="button" aria-label="Fechar">×</button>
+ <h3 id="dt">Entrar</h3><div class="sub" id="ds">Use qualquer e-mail e senha (demonstração).</div>
+ <form id="dform" style="margin-top:6px">
+  <div id="dnw" style="display:none"><label for="dn">Nome</label><input id="dn" autocomplete="off"></div>
+  <label for="de">E-mail</label><input id="de" type="text" autocomplete="off">
+  <label for="dp">Senha</label><input id="dp" type="password" autocomplete="off">
+  <div style="margin-top:16px"><button class="btn p" type="submit" style="width:100%" id="dsub">Entrar</button></div>
+  <div class="sub" style="margin-top:12px;text-align:center"><a href="#" id="dsw" style="color:var(--acc);font-weight:700">Criar conta</a></div>
+ </form>
+</dialog>
+<div id="app">
 <main>
  <div class="sub">Registre transações manualmente. As carteiras ficam neste navegador.</div>
  <div class="grid g3">
@@ -95,6 +141,7 @@ th{text-align:left;color:var(--mut);font-size:12px;font-weight:700;padding:8px 6
  <div class="note" id="note">Carregando preços…</div>
  <div class="note">Dados: <a href="https://www.coingecko.com/?utm_source=radar&utm_medium=referral" target="_blank" rel="noopener" style="text-decoration:underline">CoinGecko</a></div>
 </main>
+</div>
 <script>
 const $=s=>document.querySelector(s);
 const j=(k,d)=>{try{return JSON.parse(localStorage[k]||d)}catch{return JSON.parse(d)}};
@@ -169,6 +216,15 @@ async function load(){
  catch{const c=j("gp_hm","null");if(c&&c.d){state.ref=c.d;$("#note").textContent="A API está limitando acessos: usando preços salvos de "+new Date(c.t).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})+".";}else $("#note").textContent="Não foi possível carregar os preços agora. Tente de novo em instantes."}
  fill();
 }
+/* acesso demonstrativo: qualquer cadastro entra; nada é salvo */
+const dlg=$("#dlg");let signup=false;
+function mode(s){signup=s;$("#dt").textContent=s?"Criar conta":"Entrar";$("#dsub").textContent=s?"Criar conta":"Entrar";$("#dnw").style.display=s?"block":"none";$("#dsw").textContent=s?"Já tenho conta":"Criar conta"}
+function openD(s){mode(s);dlg.showModal();$(s?"#dn":"#de").focus()}
+$("#goIn").onclick=()=>openD(false);$("#goUp").onclick=()=>openD(true);$("#dx").onclick=()=>dlg.close();
+$("#dsw").onclick=e=>{e.preventDefault();mode(!signup)};
+$("#dform").onsubmit=e=>{e.preventDefault();const em=$("#de").value.trim(),nm=$("#dn").value.trim()||(em.split("@")[0]||"Investidor");
+ $("#wnm").textContent=nm;$("#wav").textContent=nm[0].toUpperCase();dlg.close();document.body.classList.add("in");scrollTo(0,0)};
+$("#out").onclick=()=>{document.body.classList.remove("in");$("#dform").reset()};
 renderWallet();load();setInterval(()=>{if(!document.hidden)load()},60000);
 </script>
 </body>

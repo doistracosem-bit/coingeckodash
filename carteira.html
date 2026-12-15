@@ -6,8 +6,8 @@
 <title>Minha carteira · CoinGecko</title><link rel="icon" href="assets/coingecko-symbol.svg" type="image/svg+xml">
 <script>try{document.documentElement.dataset.theme=localStorage.gp_theme||"dark"}catch(e){}</script>
 <style>
-:root{--bg:#0D1217;--side:#141B23;--card:rgba(255,255,255,.03);--card2:rgba(255,255,255,.07);--line:rgba(142,163,190,.14);--tx:#EFF2F5;--mut:#8EA3BE;--acc:#4BCC00;--acc2:#3FA800;--accbg:rgba(75,204,0,.12);--up:#4BCC00;--down:#FF3A33}
-[data-theme=light]{--bg:#ffffff;--side:#ffffff;--card:#ffffff;--card2:#F1F5F9;--line:#CBD5E1;--tx:#0F172A;--mut:#64748B;--acc:#00A83E;--acc2:#008A32;--accbg:rgba(0,168,62,.12);--up:#00A83E;--down:#E02D26}
+:root{--bg:#0D1217;--side:#141B23;--card:rgba(255,255,255,.03);--card2:rgba(255,255,255,.07);--line:rgba(142,163,190,.16);--tx:#EFF2F5;--mut:#8EA3BE;--acc:#4BCC00;--acc2:#3FA800;--accbg:rgba(75,204,0,.12);--up:#4BCC00;--down:#FF3A33;--btnx:#0D1217}
+[data-theme=light]{--bg:#ffffff;--side:#ffffff;--card:#ffffff;--card2:#F1F5F9;--line:#CBD5E1;--tx:#0F172A;--mut:#64748B;--acc:#00A83E;--acc2:#008A32;--accbg:rgba(0,168,62,.12);--up:#00A83E;--down:#E02D26;--btnx:#fff}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--bg);color:var(--tx);font:14px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
@@ -24,10 +24,8 @@ button{cursor:pointer}
 .back:hover{border-color:var(--acc);color:var(--acc)}
 .ib2{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card2);display:grid;place-items:center;font-size:17px;font-weight:700;transition:.2s;flex:none}
 .ib2:hover{border-color:var(--acc);color:var(--acc)}
-main{max-width:1180px;margin:0 auto;padding:6px 18px 40px}
+main{max-width:1280px;margin:0 auto;padding:6px 18px 40px}
 .sub{color:var(--mut);font-size:13px}
-.grid{display:grid;gap:14px;margin-top:14px}
-.g3{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
 .card h2{margin:0 0 4px;font-size:16px}
 .big{font-size:30px;font-weight:300;letter-spacing:-1px;font-variant-numeric:tabular-nums}
@@ -35,22 +33,15 @@ label{display:block;color:var(--mut);font-size:12px;font-weight:700;margin:10px 
 input,select{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card2);outline:0;transition:border-color .2s}
 input:focus,select:focus{border-color:var(--acc)}
 select option{background:#1B232D;color:#EFF2F5}[data-theme=light] select option{background:#fff;color:#14231d}
-.btn{padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card2);font-weight:700;transition:.2s}
+.btn{padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card2);font-weight:700;transition:.2s;white-space:nowrap}
 .btn:hover{border-color:var(--acc);color:var(--acc)}
-.btn.p{background:var(--acc);border-color:var(--acc);color:#0D1217}.btn.p:hover{filter:brightness(1.1);color:#0D1217}
+.btn.p{background:var(--acc);border-color:var(--acc);color:var(--btnx);box-shadow:0 3px 0 var(--acc2)}.btn.p:hover{filter:brightness(1.08);color:var(--btnx)}
+.btn.p:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.btn.sm{padding:7px 12px;font-size:13px;border-radius:10px;display:inline-flex;align-items:center;gap:6px}
 .seg{display:flex;border:1px solid var(--line);border-radius:12px;background:var(--card2);padding:3px;gap:3px}
 .seg button{flex:1;border:0;background:none;padding:7px;border-radius:9px;font-weight:700;color:var(--mut)}
 .seg button.on{background:var(--accbg);color:var(--acc)}
-.tw{overflow:auto}table{width:100%;border-collapse:collapse;min-width:420px}
-th{text-align:left;color:var(--mut);font-size:12px;font-weight:700;padding:8px 6px}td{padding:10px 6px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
-.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.row:first-child{border-top:0}
-.av{width:32px;height:32px;border-radius:50%;background:var(--accbg);color:var(--acc);display:grid;place-items:center;font-weight:800;flex:none}.av.down{color:var(--down);background:rgba(255,58,51,.12)}
-.row .n{flex:1;min-width:0}.row .n small{display:block;color:var(--mut)}
-.prog{height:8px;border-radius:8px;background:var(--card2);overflow:hidden;margin-top:6px}.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--acc2),var(--acc));border-radius:8px}
-.empty{color:var(--mut);text-align:center;padding:18px}
 .qa{display:flex;gap:10px;flex-wrap:wrap}
-.res{margin-top:14px;font-size:18px}
-#sch{height:200px;margin-top:12px;display:none}
 .note{margin-top:14px;color:var(--mut);font-size:12px}
 .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;max-width:1180px;margin:0 auto;padding:40px 18px 30px}
 .hero h2{font-size:clamp(30px,5vw,54px);line-height:1.08;margin:0 0 16px;font-weight:800;letter-spacing:-.02em}
@@ -63,12 +54,71 @@ th{text-align:left;color:var(--mut);font-size:12px;font-weight:700;padding:8px 6
 .feat{max-width:1180px;margin:0 auto;padding:0 18px 50px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
 .feat .card b{display:block;margin-bottom:4px}
 #app{display:none}body.in #app{display:block}body.in #landing{display:none}
-dialog{border:1px solid var(--line);border-radius:20px;background:var(--side);color:var(--tx);padding:24px;width:min(400px,92vw)}
-dialog::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(4px)}
-dialog h3{margin:0 0 4px;font-size:20px}dialog .x{float:right;border:0;background:none;font-size:22px;color:var(--mut)}
 .who{display:none;align-items:center;gap:8px;font-weight:700;font-size:13px}body.in .who{display:flex}
-.who b{width:30px;height:30px;border-radius:50%;background:var(--acc);color:#0D1217;display:grid;place-items:center}
-@media(max-width:900px){.hero{grid-template-columns:1fr}.g3{grid-template-columns:1fr}.top h1{font-size:17px}.back span{display:none}}
+.who b{width:30px;height:30px;border-radius:50%;background:var(--acc);color:var(--btnx);display:grid;place-items:center}
+/* modais */
+dialog{border:1px solid var(--line);border-radius:20px;background:var(--side);color:var(--tx);padding:0;width:min(560px,94vw);max-height:92vh;overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(4px)}
+.mh{display:flex;align-items:center;gap:10px;padding:18px 22px 6px}
+.mh .dots{flex:1;display:flex;gap:6px;justify-content:center}.mh .dots i{width:50px;height:4px;border-radius:4px;background:var(--line)}.mh .dots i.on{background:var(--acc)}
+.mh .ttl{flex:1;font-size:22px;font-weight:800;margin:0}
+.chip{border:0;background:var(--card2);border-radius:10px;padding:8px 14px;font-weight:700;color:var(--tx)}
+.chip:hover{color:var(--acc)}
+.mb{padding:10px 22px;overflow:auto;flex:1;min-height:0}
+.mb h3{font-size:22px;margin:8px 0;line-height:1.25}
+.mf{padding:14px 22px 20px;border-top:1px solid var(--line);display:flex;gap:12px;align-items:center}
+.mf .btn.p{flex:1;padding:14px}
+.opt{border:2px solid var(--line);border-radius:16px;padding:18px;margin-top:14px;cursor:pointer;transition:.2s;background:none;width:100%;text-align:left;display:block}
+.opt.on{border-color:var(--acc)}.opt b{display:block;margin:10px 0 4px;font-size:16px}.opt small{color:var(--mut);display:block}.opt .tag{font-weight:700;margin-top:12px;display:block;color:var(--mut)}
+.opt .ico{font-size:22px;color:var(--mut)}
+.search{border:2px solid var(--line);border-radius:14px;padding:14px;margin-top:8px;background:rgba(0,0,0,.25)}
+.tabs{display:flex;gap:6px;margin:14px 0 8px;overflow:auto}
+.tabs button{border:0;background:none;padding:8px 12px;border-radius:10px;font-weight:700;color:var(--mut);white-space:nowrap}
+.tabs button.on{background:var(--accbg);color:var(--acc)}
+.lst{margin-top:4px}
+.li{display:flex;align-items:center;gap:12px;padding:10px 4px;cursor:pointer;border-radius:10px}
+.li:hover{background:var(--card2)}
+.li img{width:32px;height:32px;border-radius:50%}
+.li .n{flex:1;min-width:0}.li .n b{font-weight:700}.li .n span{color:var(--mut);margin-left:4px;font-size:12px}.li .n small{display:block;font-size:12px}
+.rad{width:22px;height:22px;border-radius:50%;border:2px solid var(--mut);display:grid;place-items:center;flex:none;font-size:13px;color:var(--btnx);font-weight:900}
+.li.sel .rad{background:var(--acc);border-color:var(--acc)}
+.addr{border:2px solid var(--line);border-radius:14px;padding:14px;display:flex;gap:10px;align-items:center;background:rgba(0,0,0,.25)}
+.addr input{border:0;background:none;padding:0}
+.ro{margin-top:14px;padding:14px;border-radius:12px;background:var(--accbg);color:var(--acc);font-weight:600}
+.nets{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}.nets span{background:var(--card2);padding:8px 14px;border-radius:999px;font-weight:700}
+/* portfólio */
+.ban{display:flex;gap:20px;align-items:center;border:1px solid var(--line);border-radius:20px;padding:18px 22px;margin-top:10px}
+.ban .t{flex:1}.ban h3{margin:0 0 4px;font-size:20px}.ban .em{font-size:44px}
+.ptabs{display:flex;gap:6px;margin-top:18px;overflow:auto;padding-bottom:4px}
+.ptabs button{border:0;background:none;padding:9px 14px;border-radius:10px;font-weight:700;white-space:nowrap;color:var(--mut)}
+.ptabs button.on{background:var(--accbg);color:var(--acc)}
+.ptit{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+.ptit h2{font-size:30px;margin:0}
+.badge{font-size:12px;border:0;background:var(--accbg);color:var(--acc);padding:4px 10px;border-radius:8px}
+.ptit .sp{flex:1}.ptit .acts{display:flex;gap:8px;flex-wrap:wrap}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:16px}
+.kpi{border:1px solid var(--line);border-radius:16px;padding:14px 16px}.kpi .v{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}.kpi .l{color:var(--mut)}
+.st{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-top:16px}
+.st button{border:0;background:none;padding:10px 14px;font-weight:700;color:var(--mut);border-bottom:2px solid transparent;margin-bottom:-1px}
+.st button.on{color:var(--tx);border-color:var(--acc)}
+.tw{overflow:auto;margin-top:6px}
+table{width:100%;border-collapse:collapse;min-width:900px}
+th{text-align:right;color:var(--tx);font-size:13px;font-weight:700;padding:12px 8px;white-space:nowrap}th:nth-child(2){text-align:left}
+td{padding:14px 8px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+td.nm{text-align:left;display:flex;align-items:center;gap:10px}td.nm img{width:28px;height:28px;border-radius:50%}td.nm span{color:var(--mut);font-size:12px}
+.buy{border:1px solid var(--acc);background:none;color:var(--acc);border-radius:8px;padding:1px 10px;font-size:12px;margin-left:auto}
+td small{display:block;color:var(--mut)}
+.ac{display:inline-flex;gap:6px}.ac button{border:0;background:none;font-size:18px;color:var(--tx);padding:2px 6px;border-radius:6px}.ac button:hover{color:var(--acc);background:var(--card2)}
+.pg{display:flex;align-items:center;justify-content:space-between;margin-top:14px;color:var(--mut);flex-wrap:wrap;gap:10px}
+.pg b{background:var(--accbg);color:var(--acc);padding:6px 14px;border-radius:8px}
+.empty{color:var(--mut);text-align:center;padding:30px}
+.prog{height:8px;border-radius:8px;background:var(--card2);overflow:hidden;margin-top:6px}.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--acc2),var(--acc));border-radius:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.pcard{border:1px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;background:var(--card)}.pcard:hover{border-color:var(--acc)}
+#sch{height:200px;margin-top:12px;display:none;width:100%}
+.res{margin-top:14px;font-size:18px}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.top h1{font-size:17px}.back span{display:none}.grid2{grid-template-columns:1fr}.ban{flex-wrap:wrap}.ban .em{display:none}}
 </style>
 </head>
 <body>
@@ -76,10 +126,11 @@ dialog h3{margin:0 0 4px;font-size:20px}dialog .x{float:right;border:0;backgroun
  <a class="logo" href="./" aria-label="CoinGecko"><img class="lg-d" src="assets/coingecko-on-dark.svg" alt="CoinGecko"><img class="lg-l" src="assets/coingecko-on-light.svg" alt="CoinGecko"></a>
  <h1>Minha carteira</h1>
  <span class="sp"></span>
- <span class="who" id="who"><b id="wav">?</b><span id="wnm"></span><button class="btn" id="out" type="button" style="padding:6px 12px">Sair</button></span>
+ <span class="who" id="who"><b id="wav">?</b><span id="wnm"></span><button class="btn sm" id="out" type="button">Sair</button></span>
  <button class="ib2" id="theme" type="button" aria-label="Alternar tema" title="Alternar tema">◐</button>
  <a class="back" href="./">← <span>Voltar ao painel</span></a>
 </header>
+
 <div id="landing">
  <section class="hero">
   <div>
@@ -98,9 +149,10 @@ dialog h3{margin:0 0 4px;font-size:20px}dialog .x{float:right;border:0;backgroun
   <div class="card"><b>Simulador de cenários</b><span class="sub">Teste quanto um aporte teria rendido.</span></div>
  </div>
 </div>
-<dialog id="dlg"><button class="x" id="dx" type="button" aria-label="Fechar">×</button>
- <h3 id="dt">Entrar</h3><div class="sub" id="ds">Use qualquer e-mail e senha (demonstração).</div>
- <form id="dform" style="margin-top:6px">
+
+<dialog id="dlg" style="width:min(400px,94vw)"><div class="mh"><h3 class="ttl" id="dt" style="font-size:20px">Entrar</h3><button class="chip" id="dx" type="button" aria-label="Fechar">×</button></div>
+ <form id="dform" class="mb" style="padding-bottom:22px">
+  <div class="sub" id="ds">Use qualquer e-mail e senha (demonstração).</div>
   <div id="dnw" style="display:none"><label for="dn">Nome</label><input id="dn" autocomplete="off"></div>
   <label for="de">E-mail</label><input id="de" type="text" autocomplete="off">
   <label for="dp">Senha</label><input id="dp" type="password" autocomplete="off">
@@ -108,124 +160,272 @@ dialog h3{margin:0 0 4px;font-size:20px}dialog .x{float:right;border:0;backgroun
   <div class="sub" style="margin-top:12px;text-align:center"><a href="#" id="dsw" style="color:var(--acc);font-weight:700">Criar conta</a></div>
  </form>
 </dialog>
-<div id="app">
-<main>
- <div class="sub">Registre transações manualmente. As carteiras ficam neste navegador.</div>
- <div class="grid g3">
-  <div class="card"><h2>Operação</h2>
-   <label for="wsel">Carteira</label><select id="wsel"></select>
-   <div style="display:flex;gap:8px;margin-top:8px"><input id="wname" placeholder="Nome da nova carteira"><button class="btn" id="wadd" style="white-space:nowrap">Criar</button></div>
-   <div class="seg" id="wop" style="margin-top:12px"><button class="on">Compra</button><button>Venda</button></div>
-   <label for="tas">Ativo</label><select id="tas"></select>
-   <label for="tq">Quantidade</label><input id="tq" type="number" min="0" step="any">
-   <label for="tp">Preço unitário (USD)</label><input id="tp" type="number" min="0" step="any">
-   <div style="margin-top:12px"><button class="btn p" id="tadd">Registrar transação</button></div></div>
-  <div class="card">
-   <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px"><div><div class="sub">Saldo estimado</div><div class="big" id="wbal">US$ 0,00</div></div>
-   <div><div class="sub">Resultado total</div><div class="big" id="wpl">US$ 0,00</div></div></div>
-   <div class="tw" style="margin-top:8px"><table><thead><tr><th>Ativo</th><th>Quantidade</th><th>Saldo</th><th>Resultado</th></tr></thead><tbody id="wpos"></tbody></table></div>
-   <div id="walloc" style="margin-top:12px"></div></div>
-  <div class="card"><h2>Histórico de transações</h2><div id="whist" style="margin-top:6px"></div></div>
- </div>
- <div class="card" style="margin-top:14px"><h2>Simular cenário</h2>
-  <div class="sub">Veja quanto um aporte teria rendido no passado ou projete uma variação de preço.</div>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px">
-   <div><label for="sa">Ativo</label><select id="sa"></select></div>
-   <div><label for="sv">Valor investido (USD)</label><input id="sv" type="number" min="0" step="any" value="1000"></div>
-   <div><label for="sd">Período histórico</label><select id="sd"><option value="30">30 dias</option><option value="90" selected>90 dias</option><option value="365">1 ano</option></select></div>
-   <div><label for="sp">Cenário futuro (%)</label><input id="sp" type="number" step="any" value="20"></div>
-  </div>
-  <div class="qa" style="margin-top:14px"><button class="btn p" id="shist">Simular histórico</button><button class="btn" id="sproj">Projetar cenário</button></div>
-  <div class="res" id="sres"></div><svg id="sch" viewBox="0 0 600 200" preserveAspectRatio="none"></svg>
- </div>
+
+<dialog id="md"></dialog>
+
+<div id="app"><main>
+ <div id="banner"></div>
+ <div class="ptabs" id="ptabs"></div>
+ <div id="view"></div>
  <div class="note" id="note">Carregando preços…</div>
  <div class="note">Dados: <a href="https://www.coingecko.com/?utm_source=radar&utm_medium=referral" target="_blank" rel="noopener" style="text-decoration:underline">CoinGecko</a></div>
-</main>
-</div>
+</main></div>
+
 <script>
-const $=s=>document.querySelector(s);
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const j=(k,d)=>{try{return JSON.parse(localStorage[k]||d)}catch{return JSON.parse(d)}};
 const cfg=Object.assign({type:"public",key:""},j("gp_cfg","{}"));
-const state={proxy:null,ref:[],op:"Compra"};
 const fmtN=(n,d=2)=>n==null||isNaN(n)?"—":n.toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d});
-const money=v=>"US$ "+fmtN(v,Math.abs(v)<1?4:2);
-const pct=v=>v==null||isNaN(v)?"—":(v>0?"+":v<0?"−":"")+fmtN(Math.abs(v))+"%";
+const money=v=>(v<0?"-":"")+"US$ "+fmtN(Math.abs(v),Math.abs(v)<1&&v!==0?4:2);
+const pct=v=>v==null||isNaN(v)?"—":fmtN(Math.abs(v),1)+"%";
 const cls=v=>v>=0?"up":"down";
+const arr=v=>v==null||isNaN(v)?"":v>=0?"▲":"▼";
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 $("#theme").onclick=()=>{const d=document.documentElement,n=d.dataset.theme==="dark"?"light":"dark";d.dataset.theme=n;try{localStorage.gp_theme=n}catch{}};
 
-async function detectProxy(){try{const r=await fetch("/api/health",{signal:AbortSignal.timeout(2500)});const x=await r.json();if(x&&x.ok)state.proxy=x}catch{}}
+/* ---------- API ---------- */
+const S={proxy:null,ref:[],tab:"ov",sub:"ativos",P:null,def:"My Portfolio",user:null,banner:true,rm:false,filt:null,cols:{vol:1,cap:1,spark:1},op:"Compra",addTab:"trend",sel:new Set(),q:"",addTo:null,onb:false,txId:null};
+async function detectProxy(){try{const r=await fetch("/api/health",{signal:AbortSignal.timeout(2500)});const x=await r.json();if(x&&x.ok)S.proxy=x}catch{}}
 function api(path){
- if(state.proxy)return fetch("/api/cg"+path,{signal:AbortSignal.timeout(9000)}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
+ if(S.proxy)return fetch("/api/cg"+path,{signal:AbortSignal.timeout(9000)}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
  const pro=cfg.type==="pro"&&cfg.key,h={};
  if(cfg.type!=="public"&&cfg.key)h[pro?"x-cg-pro-api-key":"x-cg-demo-api-key"]=cfg.key;
  return fetch((pro?"https://pro-api.coingecko.com":"https://api.coingecko.com")+"/api/v3"+path,{headers:h,signal:AbortSignal.timeout(9000)}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
 }
-const refKey=id=>state.ref.find(c=>c.id===id);
+const coin=id=>S.ref.find(c=>c.id===id);
+const ch=(c,k)=>c?c["price_change_percentage_"+k+"_in_currency"]??(k==="24h"?c.price_change_percentage_24h:null):null;
 
-/* carteira */
-let W=j("gp_wallets",'{"Principal":[]}');
-const saveW=()=>localStorage.gp_wallets=JSON.stringify(W);
-function renderWallet(){
- const cur=$("#wsel").value||Object.keys(W)[0];
- $("#wsel").innerHTML=Object.keys(W).map(n=>`<option ${n===cur?"selected":""}>${esc(n)}</option>`).join("");
- const tx=W[$("#wsel").value]||[],pos={};
- tx.forEach(t=>{const p=pos[t.id]??={q:0,cost:0};if(t.op==="buy"){p.q+=t.q;p.cost+=t.q*t.p}else{const avg=p.q?p.cost/p.q:0;p.q-=t.q;p.cost-=avg*t.q}});
- let bal=0,pl=0;const list=Object.entries(pos).filter(([,p])=>p.q>1e-12).map(([id,p])=>{const v=p.q*((refKey(id)||{}).current_price||0),r=v-p.cost;bal+=v;pl+=r;return{id,q:p.q,v,r}});
- $("#wpos").innerHTML=list.map(x=>`<tr><td>${esc(x.id)}</td><td>${fmtN(x.q,6)}</td><td>${money(x.v)}</td><td class="${cls(x.r)}">${money(x.r)}</td></tr>`).join("")||`<tr><td colspan="4" class="empty">Registre uma compra para acompanhar sua primeira posição.</td></tr>`;
- $("#wbal").textContent=money(bal);$("#wpl").textContent=money(pl);$("#wpl").className="big "+cls(pl);
- $("#walloc").innerHTML=list.map(x=>{const s=bal?x.v/bal*100:0;return `<div style="margin-top:10px"><div style="display:flex;justify-content:space-between"><span>${esc(x.id)}</span><span class="sub">${fmtN(s,1)}%</span></div><div class="prog"><i style="width:${s}%"></i></div></div>`}).join("");
- $("#whist").innerHTML=tx.length?tx.slice().reverse().map(t=>`<div class="row"><div class="av ${t.op==="buy"?"":"down"}">${t.op==="buy"?"↗":"↙"}</div><div class="n"><b>${t.op==="buy"?"Compra":"Venda"} · ${esc(t.id)}</b><small>${fmtN(t.q,6)} × US$ ${fmtN(t.p)}</small></div></div>`).join(""):`<div class="empty">Sem transações.</div>`;
+/* ---------- dados da carteira (neste navegador) ---------- */
+function loadP(){
+ const n=j("gp_pf","null");if(n&&n.P){S.def=n.def||Object.keys(n.P)[0];return n.P}
+ const old=j("gp_wallets","null"),P={};
+ if(old&&Object.keys(old).length){for(const k in old){const tx=old[k];P[k]={ids:[...new Set(tx.map(t=>t.id))],tx}}}
+ if(!Object.keys(P).length)P["My Portfolio"]={ids:[],tx:[]};
+ S.def=Object.keys(P)[0];return P;
 }
-$("#wsel").onchange=renderWallet;
-$("#wadd").onclick=()=>{const n=$("#wname").value.trim();if(!n||W[n])return;W[n]=[];saveW();$("#wname").value="";$("#wsel").value=n;renderWallet()};
-$("#wop").onclick=e=>{const b=e.target.closest("button");if(!b)return;state.op=b.textContent;[...$("#wop").children].forEach(x=>x.classList.toggle("on",x===b))};
-$("#tadd").onclick=()=>{const q=+$("#tq").value,p=+$("#tp").value;if(!(q>0&&p>=0))return alert("Informe quantidade e preço válidos.");
- W[$("#wsel").value].push({id:$("#tas").value,op:state.op==="Compra"?"buy":"sell",q,p});saveW();$("#tq").value="";$("#tp").value="";renderWallet()};
-$("#tas").onchange=()=>{const c=refKey($("#tas").value);if(c&&!$("#tp").value)$("#tp").placeholder=fmtN(c.current_price,2)};
+S.P=loadP();
+const saveP=()=>localStorage.gp_pf=JSON.stringify({P:S.P,def:S.def});
+const idsOf=p=>[...new Set([...p.ids,...p.tx.map(t=>t.id)])];
+function pos(p){const m={};p.tx.forEach(t=>{const x=m[t.id]??={q:0,cost:0};if(t.op==="buy"){x.q+=t.q;x.cost+=t.q*t.p}else{const a=x.q?x.cost/x.q:0;x.q-=t.q;x.cost-=a*t.q}});return m}
+function stats(p){
+ const m=pos(p);let bal=0,cost=0,d24=0,best=null;
+ for(const id in m){const x=m[id];if(x.q<=1e-12)continue;const c=coin(id),v=x.q*(c?.current_price||0);bal+=v;cost+=x.cost;const c24=ch(c,"24h")||0;const dv=v-v/(1+c24/100);d24+=dv;if(!best||dv>best.dv)best={id,dv}}
+ return{m,bal,cost,pl:bal-cost,plp:cost?(bal-cost)/cost*100:0,d24,d24p:bal?d24/(bal-d24)*100:0,best}
+}
+
+/* ---------- modal ---------- */
+const md=$("#md");
+function openM(html,w){md.style.width=w||"min(560px,94vw)";md.innerHTML=html;if(!md.open)md.showModal()}
+const closeM=()=>{if(md.open)md.close()};
+md.addEventListener("click",e=>{if(e.target===md)closeM()});
+
+/* onboarding */
+function onb1(){
+ S.onb=true;
+ openM(`<div class="mh"><div class="dots"><i class="on"></i><i></i></div><button class="chip" data-a="skip">Pular</button></div>
+ <div class="mb"><h3>Acompanhe todos os seus ativos com facilidade</h3><div class="sub" style="font-size:15px">Fique por dentro do desempenho do seu portfólio e descubra insights que importam — tudo em um só lugar.</div>
+  <button class="opt on" data-a="opt" data-v="man"><span class="ico">✎</span><b>Rastrear ativos manualmente</b><small>Pesquise e selecione ativos para adicionar entre as moedas disponíveis.</small><span class="tag">Ilimitado</span></button>
+  <button class="opt" data-a="opt" data-v="addr"><span class="ico">▣</span><b>Rastrear carteira por endereço</b><small>Cole um endereço público ou ENS para acompanhar com acesso somente leitura (demonstração).</small><span class="tag">+25 redes</span></button>
+ </div><div class="mf"><button class="btn p" data-a="next">Próximo</button></div>`);
+ S.onbChoice="man";
+}
+function addM(fromOnb){
+ S.sel=new Set();S.q="";S.addTab="trend";S.addTo=S.addTo||S.def;
+ openM(`<div class="mh">${fromOnb?'<button class="chip" data-a="onb1" aria-label="Voltar">←</button><div class="dots"><i></i><i class="on"></i></div>':'<h3 class="ttl">Adicionar ativos</h3>'}<button class="chip" data-a="skip">${fromOnb?"Pular":"×"}</button></div>
+ <div class="mb">${fromOnb?'<h3 style="margin-top:0">Adicionar ativos</h3>':''}<div style="display:flex;gap:10px;align-items:center"><div class="sub" style="flex:1">Comece adicionando os ativos do seu interesse — nós os manteremos atualizados sobre o desempenho deles.</div>
+  <select id="addTo" style="width:auto">${Object.keys(S.P).map(n=>`<option ${n===S.addTo?"selected":""}>${esc(n)}</option>`).join("")}</select></div>
+  <input class="search" id="aq" placeholder="Pesquisar" autocomplete="off">
+  <div class="tabs" id="atabs"><button data-t="trend" class="on">Tendências</button><button data-t="gain">Maiores ganhadoras</button><button data-t="top">Top 50</button><button data-t="all">Todas</button></div>
+  <div class="lst" id="alist"></div></div>
+ <div class="mf"><span id="acnt" style="flex:1"><b>0</b> ativos selecionados</span><button class="btn p" id="aok" style="flex:none;padding:14px 30px" disabled data-a="addok">Adicionar ativos</button></div>`);
+ alist();
+}
+function alist(){
+ let l=S.ref.slice();const t=S.addTab,q=S.q.trim().toLowerCase();
+ if(t==="trend")l.sort((a,b)=>(b.total_volume/b.market_cap)-(a.total_volume/a.market_cap));
+ else if(t==="gain")l.sort((a,b)=>(ch(b,"24h")||0)-(ch(a,"24h")||0));
+ else if(t==="top")l=l.slice(0,50);
+ if(q)l=l.filter(c=>c.name.toLowerCase().includes(q)||c.symbol.toLowerCase().includes(q));
+ const have=new Set(idsOf(S.P[$("#addTo")?.value||S.def]||{ids:[],tx:[]}));
+ $("#alist").innerHTML=l.slice(0,100).map(c=>{const v=ch(c,"24h");return `<div class="li ${S.sel.has(c.id)?"sel":""}" data-a="pick" data-id="${esc(c.id)}"><img src="${esc(c.image)}" alt=""><div class="n"><b>${esc(c.name)}</b><span>${esc(c.symbol.toUpperCase())}</span><small class="${cls(v)}">${arr(v)} ${pct(v)}</small></div>${have.has(c.id)?'<span class="sub">Na carteira</span>':`<span class="rad">${S.sel.has(c.id)?"✓":""}</span>`}</div>`}).join("")||'<div class="empty">Nenhum ativo encontrado.</div>';
+ $("#acnt").innerHTML=`<b>${S.sel.size}</b> ativos selecionados`;$("#aok").disabled=!S.sel.size;
+}
+function addrM(){
+ openM(`<div class="mh"><button class="chip" data-a="close" aria-label="Fechar">×</button></div>
+ <div class="mb"><h3 style="margin-top:0">Rastrear endereço da carteira</h3><label for="ad">Endereço da carteira</label>
+  <div class="addr"><input id="ad" placeholder="Endereço da carteira ou ENS" autocomplete="off"><button class="chip" data-a="paste" type="button">Colar</button></div>
+  <div class="ro">👁 Acesso apenas de leitura — não podemos fazer alterações em sua carteira.</div>
+  <div class="sub" style="text-align:center;margin-top:18px">Atualmente, oferecemos suporte às seguintes redes:</div>
+  <div class="nets"><span>Solana</span><span>Ethereum Mainnet</span><span>Base Mainnet</span><span>+22 redes</span></div>
+  <div class="note" style="text-align:center">Demonstração: os ativos exibidos são de exemplo, não do endereço informado.</div></div>
+ <div class="mf" style="flex-direction:column"><button class="btn p" id="adok" style="width:100%" disabled data-a="adok">Rastrear endereço da carteira</button><a href="#" data-a="manual" style="text-decoration:underline;font-weight:700">ou adicionar moedas manualmente</a></div>`);
+ $("#ad").oninput=e=>{$("#adok").disabled=!e.target.value.trim()};
+}
+function txM(id){
+ S.txId=id;S.op="Compra";const c=coin(id);
+ openM(`<div class="mh"><h3 class="ttl" style="font-size:20px">Registrar transação · ${esc(c?c.name:id)}</h3><button class="chip" data-a="close">×</button></div>
+ <div class="mb"><div class="seg" id="wop"><button class="on" data-a="op">Compra</button><button data-a="op">Venda</button></div>
+  <label for="tq">Quantidade</label><input id="tq" type="number" min="0" step="any" autocomplete="off">
+  <label for="tp">Preço unitário (USD)</label><input id="tp" type="number" min="0" step="any" value="${c?c.current_price:""}" autocomplete="off"></div>
+ <div class="mf"><button class="btn p" data-a="txok">Registrar transação</button></div>`);
+}
+function menuM(){
+ const n=S.tab;
+ openM(`<div class="mh"><h3 class="ttl" style="font-size:20px">${esc(n)}</h3><button class="chip" data-a="close">×</button></div>
+ <div class="mb"><div class="qa" style="flex-direction:column"><button class="btn" data-a="ren">Renomear carteira</button><button class="btn" data-a="setdef">Definir como predefinida</button><button class="btn" data-a="del" style="color:var(--down)">Excluir carteira</button></div></div>`,"min(380px,94vw)");
+}
+function colsM(){
+ openM(`<div class="mh"><h3 class="ttl" style="font-size:20px">Exibir colunas</h3><button class="chip" data-a="close">×</button></div>
+ <div class="mb">${[["vol","Volume em 24 h"],["cap","Capitalização de mercado"],["spark","Últimos 7 dias"]].map(([k,l])=>`<label style="display:flex;gap:10px;align-items:center;color:var(--tx);font-size:14px;margin:12px 0"><input type="checkbox" style="width:auto" data-a="col" data-k="${k}" ${S.cols[k]?"checked":""}>${l}</label>`).join("")}</div>`,"min(380px,94vw)");
+}
+function newM(){
+ openM(`<div class="mh"><h3 class="ttl" style="font-size:20px">Nova carteira</h3><button class="chip" data-a="close">×</button></div>
+ <div class="mb"><label for="nn">Nome da carteira</label><input id="nn" autocomplete="off" placeholder="Ex.: Longo prazo"></div>
+ <div class="mf"><button class="btn p" data-a="newok">Criar carteira</button></div>`,"min(380px,94vw)");
+ setTimeout(()=>$("#nn")&&$("#nn").focus(),30);
+}
+
+/* ---------- ações ---------- */
+function addIds(name,ids){const p=S.P[name];ids.forEach(i=>{if(!p.ids.includes(i))p.ids.push(i)});saveP()}
+const act={
+ close:closeM,
+ skip:()=>{closeM();S.onb=false;S.tab=S.def;render()},
+ onb1,
+ opt:t=>{S.onbChoice=t.dataset.v;$$(".opt").forEach(o=>o.classList.toggle("on",o===t))},
+ next:()=>S.onbChoice==="addr"?addrM():addM(true),
+ pick:t=>{const id=t.dataset.id;if(t.querySelector(".sub"))return;S.sel.has(id)?S.sel.delete(id):S.sel.add(id);alist()},
+ addok:()=>{const to=$("#addTo").value;addIds(to,[...S.sel]);closeM();S.tab=to;S.onb=false;render()},
+ paste:async()=>{try{$("#ad").value=await navigator.clipboard.readText();$("#adok").disabled=!$("#ad").value.trim()}catch{$("#ad").focus()}},
+ adok:()=>{const a=$("#ad").value.trim(),n="Carteira "+(a.length>12?a.slice(0,6)+"…"+a.slice(-4):a);let k=n,i=2;while(S.P[k])k=n+" "+i++;
+  const demo=[["bitcoin",0.85],["ethereum",6.2],["solana",120]].filter(x=>coin(x[0]));
+  S.P[k]={ids:demo.map(x=>x[0]),tx:demo.map(x=>({id:x[0],op:"buy",q:x[1],p:coin(x[0]).current_price*0.8}))};saveP();closeM();S.tab=k;S.onb=false;render()},
+ manual:e=>{e.preventDefault();addM(S.onb)},
+ op:t=>{S.op=t.textContent;$$("#wop button").forEach(b=>b.classList.toggle("on",b===t))},
+ txok:()=>{const q=+$("#tq").value,p=+$("#tp").value;if(!(q>0&&p>=0))return alert("Informe quantidade e preço válidos.");
+  const name=S.tab==="ov"?S.def:S.tab;S.P[name].tx.push({id:S.txId,op:S.op==="Compra"?"buy":"sell",q,p});saveP();closeM();render()},
+ rm:()=>{S.rm=!S.rm;render()},
+ filt:()=>{S.filt=S.filt==null?"":null;render();if(S.filt!=null)$("#fq")&&$("#fq").focus()},
+ cols:colsM,
+ col:t=>{S.cols[t.dataset.k]=t.checked?1:0;render()},
+ rec:()=>{addM(false);S.addTab="top";$$("#atabs button").forEach(b=>b.classList.toggle("on",b.dataset.t==="top"));alist()},
+ add:()=>addM(false),
+ menu:menuM,
+ ren:()=>{const n=prompt("Novo nome da carteira:",S.tab);if(!n||!n.trim()||S.P[n.trim()])return;const k=n.trim();S.P[k]=S.P[S.tab];delete S.P[S.tab];if(S.def===S.tab)S.def=k;S.tab=k;saveP();closeM();render()},
+ setdef:()=>{S.def=S.tab;saveP();closeM();render()},
+ del:()=>{if(Object.keys(S.P).length<2)return alert("Mantenha ao menos uma carteira.");if(!confirm("Excluir a carteira "+S.tab+"?"))return;delete S.P[S.tab];if(S.def===S.tab)S.def=Object.keys(S.P)[0];S.tab="ov";saveP();closeM();render()},
+ newp:newM,
+ newok:()=>{const n=$("#nn").value.trim();if(!n||S.P[n])return;S.P[n]={ids:[],tx:[]};saveP();closeM();S.tab=n;render()},
+ tab:t=>{S.tab=t.dataset.k;S.rm=false;S.filt=null;render()},
+ sub:t=>{S.sub=t.dataset.k;render()},
+ nob:()=>{S.banner=false;render()},
+ track:addrM,
+ buy:t=>txM(t.dataset.id),
+ delrow:t=>{const p=S.P[S.tab];p.ids=p.ids.filter(i=>i!==t.dataset.id);p.tx=p.tx.filter(x=>x.id!==t.dataset.id);saveP();render()},
+ gopf:t=>{S.tab=t.dataset.k;render()},
+};
+document.addEventListener("click",e=>{const t=e.target.closest("[data-a]");if(!t||t.tagName==="INPUT")return;const f=act[t.dataset.a];if(f){if(t.tagName==="A")e.preventDefault();f(t,e)}});
+document.addEventListener("change",e=>{const t=e.target;if(t.dataset&&t.dataset.a==="col")act.col(t)});
+document.addEventListener("input",e=>{if(e.target.id==="aq"){S.q=e.target.value;alist()}if(e.target.id==="fq"){S.filt=e.target.value;renderTable()}});
+document.addEventListener("click",e=>{const b=e.target.closest("#atabs button");if(b){S.addTab=b.dataset.t;$$("#atabs button").forEach(x=>x.classList.toggle("on",x===b));alist()}});
+document.addEventListener("change",e=>{if(e.target.id==="addTo")alist()});
+
+/* ---------- render ---------- */
+function spark(c){
+ const p=c&&c.sparkline_in_7d&&c.sparkline_in_7d.price;if(!p||p.length<2)return "";
+ const mn=Math.min(...p),mx=Math.max(...p),d=p.filter((_,i)=>i%3===0).map((v,i)=>(i?"L":"M")+(i*3/(p.length-1)*150).toFixed(1)+" "+(34-(v-mn)/((mx-mn)||1)*32).toFixed(1)).join("");
+ return `<svg width="150" height="36" viewBox="0 0 150 36"><path d="${d}" fill="none" stroke="${p[p.length-1]>=p[0]?"var(--up)":"var(--down)"}" stroke-width="1.6"/></svg>`;
+}
+function tabs(){
+ $("#ptabs").innerHTML=`<button data-a="tab" data-k="ov" class="${S.tab==="ov"?"on":""}">Visão geral</button>`+Object.keys(S.P).map(n=>`<button data-a="tab" data-k="${esc(n)}" class="${S.tab===n?"on":""}">${n===S.def?"★ ":""}${esc(n)}</button>`).join("")+`<button data-a="newp">＋ Nova carteira</button>`;
+}
+function banner(){
+ $("#banner").innerHTML=S.banner?`<div class="ban"><div class="em">🦎</div><div class="t"><h3>Cansado de adicionar moedas e transações manualmente?</h3><div class="sub">Insira o endereço da sua carteira e rastrearemos automaticamente suas moedas por você. Não é necessária entrada manual.</div></div><button class="btn" data-a="nob">Não, obrigado</button><button class="btn p" data-a="track">Rastrear carteira</button></div>`:"";
+}
+function kpis(st){
+ const b=st.best&&coin(st.best.id);
+ return `<div class="kpis"><div class="kpi"><div class="v">${money(st.bal)}</div><div class="l">Saldo atual</div></div>
+ <div class="kpi"><div class="v ${cls(st.d24)}">${money(st.d24)}</div><div class="l">Mudança de carteira em 24 h <span class="${cls(st.d24)}">${arr(st.d24p)} ${pct(st.d24p)}</span></div></div>
+ <div class="kpi"><div class="v ${cls(st.pl)}">${st.pl>=0?"+":""}${money(st.pl)}</div><div class="l">Total de ganhos/perdas <span class="${cls(st.pl)}">${arr(st.plp)} ${pct(st.plp)}</span></div></div>
+ <div class="kpi"><div class="v">${b?esc(b.name)+' <span class="sub">'+esc(b.symbol.toUpperCase())+"</span>":"—"}</div><div class="l">Melhor desempenho (24H) ${b?`<span class="up">+${money(st.best.dv)}</span>`:""}</div></div></div>`;
+}
+function renderTable(){
+ const p=S.P[S.tab];if(!p)return;const st=stats(p),hasH=Object.values(st.m).some(x=>x.q>1e-12);
+ let ids=idsOf(p);const f=(S.filt||"").toLowerCase();
+ if(f)ids=ids.filter(i=>{const c=coin(i);return (c?c.name+c.symbol:i).toLowerCase().includes(f)});
+ const rows=ids.map((id,i)=>{const c=coin(id)||{name:id,symbol:"",image:"",current_price:0},x=st.m[id],v=x?x.q*c.current_price:0,pl=x?v-x.cost:0;
+  return `<tr><td>${c.market_cap_rank||"—"}</td><td class="nm">${c.image?`<img src="${esc(c.image)}" alt="">`:""}<b>${esc(c.name)}</b><span>${esc(c.symbol.toUpperCase())}</span><button class="buy" data-a="buy" data-id="${esc(id)}">Comprar</button></td>
+  <td>${money(c.current_price)}</td>${["1h","24h","7d"].map(k=>{const v=ch(c,k);return `<td class="${cls(v)}">${arr(v)} ${pct(v)}</td>`}).join("")}
+  ${S.cols.vol?`<td>${money(c.total_volume||0)}</td>`:""}${S.cols.cap?`<td>${money(c.market_cap||0)}</td>`:""}${S.cols.spark?`<td>${spark(c)}</td>`:""}
+  ${hasH?`<td>${money(v)}<small>${x?fmtN(x.q,4):0} ${esc(c.symbol.toUpperCase())}</small></td><td class="${cls(pl)}">${money(pl)}<small>${arr(pl)} ${pct(x&&x.cost?pl/x.cost*100:0)}</small></td>`:""}
+  <td><span class="ac">${S.rm?`<button data-a="delrow" data-id="${esc(id)}" title="Remover" style="color:var(--down)">✕</button>`:`<button data-a="buy" data-id="${esc(id)}" title="Registrar transação">＋</button>`}</span></td></tr>`}).join("");
+ $("#tbody").innerHTML=rows||`<tr><td colspan="14" class="empty">${idsOf(p).length?"Nenhum ativo encontrado.":"Esta carteira está vazia. Use “Adicionar ativo” para começar."}</td></tr>`;
+ $("#pg").textContent=`Mostrando ${ids.length?1:0} para ${ids.length} dos resultados ${ids.length}`;
+}
+function simHtml(){return `<div class="card" style="margin-top:14px"><h2>Simular cenário</h2><div class="sub">Veja quanto um aporte teria rendido no passado ou projete uma variação de preço.</div>
+ <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px"><div><label>Ativo</label><select id="sa">${S.ref.map(c=>`<option value="${esc(c.id)}">${esc(c.name)} (${esc(c.symbol.toUpperCase())})</option>`).join("")}</select></div>
+ <div><label>Valor investido (USD)</label><input id="sv" type="number" min="0" step="any" value="1000"></div>
+ <div><label>Período histórico</label><select id="sd"><option value="30">30 dias</option><option value="90" selected>90 dias</option><option value="365">1 ano</option></select></div>
+ <div><label>Cenário futuro (%)</label><input id="sp" type="number" step="any" value="20"></div></div>
+ <div class="qa" style="margin-top:14px"><button class="btn p" id="shist">Simular histórico</button><button class="btn" id="sproj">Projetar cenário</button></div><div class="res" id="sres"></div><svg id="sch" viewBox="0 0 600 200" preserveAspectRatio="none"></svg></div>`}
+function render(){
+ if(!document.body.classList.contains("in"))return;
+ tabs();banner();const v=$("#view");
+ if(S.tab!=="ov"&&!S.P[S.tab])S.tab="ov";
+ if(S.tab==="ov"){
+  let T={bal:0,d24:0,pl:0,cost:0};Object.values(S.P).forEach(p=>{const s=stats(p);T.bal+=s.bal;T.d24+=s.d24;T.pl+=s.pl;T.cost+=s.cost});
+  v.innerHTML=`<div class="ptit"><h2>Visão geral</h2></div><div class="kpis"><div class="kpi"><div class="v">${money(T.bal)}</div><div class="l">Saldo total</div></div><div class="kpi"><div class="v ${cls(T.d24)}">${money(T.d24)}</div><div class="l">Mudança em 24 h</div></div><div class="kpi"><div class="v ${cls(T.pl)}">${T.pl>=0?"+":""}${money(T.pl)}</div><div class="l">Total de ganhos/perdas</div></div></div>
+  <div class="grid2">${Object.entries(S.P).map(([n,p])=>{const s=stats(p);return `<div class="pcard" data-a="gopf" data-k="${esc(n)}"><b>${n===S.def?"★ ":""}${esc(n)}</b><div class="big" style="font-size:24px">${money(s.bal)}</div><div class="sub">${idsOf(p).length} ativos · <span class="${cls(s.pl)}">${s.pl>=0?"+":""}${money(s.pl)}</span></div></div>`}).join("")}</div>`;
+  return;
+ }
+ const p=S.P[S.tab],st=stats(p),hasH=Object.values(st.m).some(x=>x.q>1e-12);
+ let body;
+ if(S.sub==="ativos"){
+  body=`${S.filt!=null?`<input id="fq" placeholder="Filtrar ativos por nome ou símbolo" value="${esc(S.filt)}" style="margin-top:12px">`:""}<div class="tw"><table><thead><tr><th>#</th><th>Nome</th><th>Preço</th><th>1 h</th><th>24 h</th><th>7 d</th>${S.cols.vol?"<th>Volume em 24 h</th>":""}${S.cols.cap?"<th>Capitalização de mercado</th>":""}${S.cols.spark?"<th>Últimos 7 dias</th>":""}${hasH?"<th>Ativos</th><th>GP</th>":""}<th>Ações</th></tr></thead><tbody id="tbody"></tbody></table></div><div class="pg"><span id="pg"></span><b>1</b><span>Linhas 100</span></div>`;
+ }else{
+  const tot=st.bal;body=`<div class="card" style="margin-top:14px"><h2>Alocação</h2>${Object.entries(st.m).filter(([,x])=>x.q>1e-12).map(([id,x])=>{const c=coin(id),val=x.q*(c?.current_price||0),s=tot?val/tot*100:0;return `<div style="margin-top:10px"><div style="display:flex;justify-content:space-between"><span>${esc(c?c.name:id)}</span><span class="sub">${fmtN(s,1)}%</span></div><div class="prog"><i style="width:${s}%"></i></div></div>`}).join("")||'<div class="empty">Registre uma compra para ver a alocação.</div>'}</div>${simHtml()}`;
+ }
+ v.innerHTML=`<div class="ptit"><h2>${S.tab===S.def?"⭐ ":""}${esc(S.tab)}</h2>${S.tab===S.def?'<span class="badge">Predefinição</span>':""}<span class="sp"></span><div class="acts">
+  <button class="btn sm" data-a="add">＋ Adicionar ativo</button><button class="btn sm" data-a="rm">${S.rm?"✓ Concluir":"− Remover ativo"}</button><button class="btn sm" data-a="rec">✦ Obter recomendações</button><button class="btn sm" data-a="cols">☰ Exibir</button><button class="btn sm" data-a="filt">⛉ Filtro</button><button class="btn sm" data-a="menu" aria-label="Mais">⋮</button></div></div>
+  ${hasH?kpis(st):""}
+  <div class="st"><button data-a="sub" data-k="ativos" class="${S.sub==="ativos"?"on":""}">Ativos</button><button data-a="sub" data-k="dados" class="${S.sub==="dados"?"on":""}">Dados Analíticos</button></div>${body}`;
+ if(S.sub==="ativos")renderTable();else bindSim();
+}
 
 /* simulador */
 function line(pts,color){
  const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
  const X=x=>(x-x0)/((x1-x0)||1)*600,Y=y=>190-(y-y0)/((y1-y0)||1)*180;
  const d=pts.map((p,i)=>(i?"L":"M")+X(p[0]).toFixed(1)+" "+Y(p[1]).toFixed(1)).join("");
- $("#sch").innerHTML=`<path d="${d}L600 200L0 200Z" fill="${color}" opacity=".12"/><path d="${d}" fill="none" stroke="${color}" stroke-width="2" vector-effect="non-scaling-stroke"/>`;
- $("#sch").style.display="block";
+ $("#sch").innerHTML=`<path d="${d}L600 200L0 200Z" fill="${color}" opacity=".12"/><path d="${d}" fill="none" stroke="${color}" stroke-width="2" vector-effect="non-scaling-stroke"/>`;$("#sch").style.display="block";
 }
-$("#shist").onclick=async()=>{
- const id=$("#sa").value,v=+$("#sv").value,d=+$("#sd").value;if(!(v>0))return $("#sres").textContent="Informe um valor investido.";
- $("#sres").textContent="Buscando histórico…";
- try{const pts=(await api(`/coins/${id}/market_chart?vs_currency=usd&days=${d}&interval=daily`)).prices;
-  const p0=pts[0][1],p1=pts[pts.length-1][1],val=v*p1/p0,ret=(val/v-1)*100;let pk=0,dd=0;pts.forEach(p=>{pk=Math.max(pk,p[1]);dd=Math.min(dd,p[1]/pk-1)});
-  $("#sres").innerHTML=`${money(v)} → <span class="${cls(ret)}">${money(val)} (${pct(ret)})</span><br><small class="sub">Maior queda no período: ${pct(dd*100)}</small>`;
-  line(pts.map(p=>[p[0],v*p[1]/p0]),ret>=0?"var(--up)":"var(--down)");
- }catch{$("#sres").textContent="Não foi possível buscar o histórico agora (limite da API). Tente de novo em instantes."}
-};
-$("#sproj").onclick=()=>{const v=+$("#sv").value,p=+$("#sp").value;if(!(v>0))return $("#sres").textContent="Informe um valor investido.";
- $("#sch").style.display="none";const val=v*(1+p/100);$("#sres").innerHTML=`${money(v)} → <span class="${cls(p)}">${money(val)} (${pct(p)})</span><br><small class="sub">Projeção simples, sem garantia de resultado.</small>`};
+function bindSim(){
+ const sr=$("#sres");if(!sr)return;
+ $("#shist").onclick=async()=>{const id=$("#sa").value,v=+$("#sv").value,d=+$("#sd").value;if(!(v>0))return sr.textContent="Informe um valor investido.";sr.textContent="Buscando histórico…";
+  try{const pts=(await api(`/coins/${id}/market_chart?vs_currency=usd&days=${d}&interval=daily`)).prices;const p0=pts[0][1],p1=pts[pts.length-1][1],val=v*p1/p0,ret=(val/v-1)*100;let pk=0,dd=0;pts.forEach(p=>{pk=Math.max(pk,p[1]);dd=Math.min(dd,p[1]/pk-1)});
+   sr.innerHTML=`${money(v)} → <span class="${cls(ret)}">${money(val)} (${ret>=0?"+":"−"}${pct(ret)})</span><br><small class="sub">Maior queda no período: −${pct(dd*100)}</small>`;line(pts.map(p=>[p[0],v*p[1]/p0]),ret>=0?"var(--up)":"var(--down)")}
+  catch{sr.textContent="Não foi possível buscar o histórico agora (limite da API). Tente de novo em instantes."}};
+ $("#sproj").onclick=()=>{const v=+$("#sv").value,p=+$("#sp").value;if(!(v>0))return sr.textContent="Informe um valor investido.";$("#sch").style.display="none";const val=v*(1+p/100);sr.innerHTML=`${money(v)} → <span class="${cls(p)}">${money(val)} (${p>=0?"+":"−"}${pct(p)})</span><br><small class="sub">Projeção simples, sem garantia de resultado.</small>`};
+}
 
-/* dados */
-function fill(){
- const opt=state.ref.map(c=>`<option value="${esc(c.id)}">${esc(c.name)} (${esc(c.symbol.toUpperCase())})</option>`).join("");
- const a=$("#tas").value,b=$("#sa").value;$("#tas").innerHTML=opt;$("#sa").innerHTML=opt;if(a)$("#tas").value=a;if(b)$("#sa").value=b;
- renderWallet();
-}
-async function load(){
- await detectProxy();
- try{state.ref=await api("/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=100&page=1");$("#note").textContent="Preços atualizados "+new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})+".";}
- catch{const c=j("gp_hm","null");if(c&&c.d){state.ref=c.d;$("#note").textContent="A API está limitando acessos: usando preços salvos de "+new Date(c.t).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})+".";}else $("#note").textContent="Não foi possível carregar os preços agora. Tente de novo em instantes."}
- fill();
-}
-/* acesso demonstrativo: qualquer cadastro entra; nada é salvo */
+/* ---------- acesso demonstrativo: qualquer cadastro entra; nada é salvo ---------- */
 const dlg=$("#dlg");let signup=false;
 function mode(s){signup=s;$("#dt").textContent=s?"Criar conta":"Entrar";$("#dsub").textContent=s?"Criar conta":"Entrar";$("#dnw").style.display=s?"block":"none";$("#dsw").textContent=s?"Já tenho conta":"Criar conta"}
 function openD(s){mode(s);dlg.showModal();$(s?"#dn":"#de").focus()}
 $("#goIn").onclick=()=>openD(false);$("#goUp").onclick=()=>openD(true);$("#dx").onclick=()=>dlg.close();
 $("#dsw").onclick=e=>{e.preventDefault();mode(!signup)};
 $("#dform").onsubmit=e=>{e.preventDefault();const em=$("#de").value.trim(),nm=$("#dn").value.trim()||(em.split("@")[0]||"Investidor");
- $("#wnm").textContent=nm;$("#wav").textContent=nm[0].toUpperCase();dlg.close();document.body.classList.add("in");scrollTo(0,0)};
-$("#out").onclick=()=>{document.body.classList.remove("in");$("#dform").reset()};
-renderWallet();load();setInterval(()=>{if(!document.hidden)load()},60000);
+ $("#wnm").textContent=nm;$("#wav").textContent=nm[0].toUpperCase();dlg.close();document.body.classList.add("in");scrollTo(0,0);
+ S.tab=Object.values(S.P).some(p=>idsOf(p).length)?"ov":S.def;S.banner=true;render();
+ if(!Object.values(S.P).some(p=>idsOf(p).length))onb1()};
+$("#out").onclick=()=>{document.body.classList.remove("in");closeM();$("#dform").reset()};
+
+async function load(){
+ await detectProxy();
+ try{S.ref=await api("/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=100&page=1&sparkline=true&price_change_percentage=1h,24h,7d");$("#note").textContent="Preços atualizados "+new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})+".";}
+ catch{const c=j("gp_hm","null");if(c&&c.d){S.ref=c.d;$("#note").textContent="A API está limitando acessos: usando preços salvos de "+new Date(c.t).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})+".";}else $("#note").textContent="Não foi possível carregar os preços agora. Tente de novo em instantes."}
+ if(md.open){if($("#alist"))alist()}else if(S.sub!=="dados")render();
+}
+load();setInterval(()=>{if(!document.hidden)load()},60000);
 </script>
 </body>
 </html>

@@ -53,7 +53,9 @@ button{cursor:pointer}
 .ht .l{width:var(--ls);height:var(--ls);border-radius:50%;object-fit:cover;background:rgba(255,255,255,.22);place-items:center;font-weight:800;font-size:.6em;flex:none}
 .ht .s{font-weight:700;font-size:1em}.ht .p{font-size:.8em;font-weight:500;font-variant-numeric:tabular-nums}
 .ht.nohit{opacity:.1}.hg.off{opacity:.12}.ht.off{opacity:.1}
+@property --ls{syntax:"<length>";inherits:true;initial-value:0px}
 .ht.noa{animation:none}
+.ht.mv{transition:left .6s cubic-bezier(.65,0,.25,1),top .6s cubic-bezier(.65,0,.25,1),width .6s cubic-bezier(.65,0,.25,1),height .6s cubic-bezier(.65,0,.25,1),font-size .6s cubic-bezier(.65,0,.25,1),--ls .6s cubic-bezier(.65,0,.25,1),filter .2s,background-color .6s}
 .ht.flash{animation:hf .9s}@keyframes hf{50%{filter:brightness(1.5)}}
 .tip{position:absolute;display:none;width:250px;padding:12px 14px;border-radius:12px;background:var(--side);color:var(--tx);border:1px solid var(--line);z-index:6;font-size:12.5px;box-shadow:0 14px 44px rgba(0,0,0,.45);pointer-events:none}
 .tip.pin{pointer-events:auto}
@@ -192,7 +194,8 @@ function squarify(nodes,x,y,w,h){
   i=jj;
  }
 }
-function hmBuild(){
+function hmBuild(from){
+ cancelAnimationFrame(HM.raf);HM.raf=0;
  const st=$("#hmStage");if(!HM.raw)return;
  const W=st.clientWidth,H=st.clientHeight;if(W<50||H<50)return;
  HM.W=W;HM.H=H;HM.built=true;
@@ -212,8 +215,15 @@ function hmBuild(){
  });
  HM.groups=groups;HM.items=items;HM.key=fullKey;
  $("#hmLayer").innerHTML=groups.map((g,gi)=>`<div class="hg" data-g="${gi}" style="left:${g.x}px;top:${g.y}px;width:${g.w}px;height:${g.h}px"><div class="hgt" data-g="${gi}" style="height:${g.hh}px"></div></div>`).join("")
-  +items.map((n,i)=>{const m=Math.min(n.w,n.h);return `<div class="ht${HM.noAnim?" noa":""}" data-i="${i}" style="left:${n.x}px;top:${n.y}px;width:${n.w}px;height:${n.h}px;font-size:${clamp(m*.2,7,26)}px;--ls:${clamp(m*.34,9,38)}px;animation-delay:${Math.min(i,60)*8}ms"></div>`}).join("");
+  +items.map((n,i)=>{const f=from&&from.get(n.c.id),r=f||n,m=Math.min(r.w,r.h);return `<div class="ht${from?" noa":""}${f?" mv":""}" data-i="${i}" style="left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px;font-size:${clamp(m*.2,7,26)}px;--ls:${clamp(m*.34,9,38)}px;animation-delay:${Math.min(i,60)*8}ms"></div>`}).join("");
  const els=$$("#hmLayer .ht");items.forEach((n,i)=>n.el=els[i]);
+ if(from){ // anima: quem já existia se desloca/cresce; quem é novo surge depois
+  void $("#hmLayer").offsetWidth;
+  items.forEach(n=>{const f=from.get(n.c.id),el=n.el,m=Math.min(n.w,n.h);
+   if(f){Object.assign(el.style,{left:n.x+"px",top:n.y+"px",width:n.w+"px",height:n.h+"px",fontSize:clamp(m*.2,7,26)+"px"});el.style.setProperty("--ls",clamp(m*.34,9,38)+"px")}
+   else el.animate([{opacity:0},{opacity:1}],{duration:420,delay:260,easing:"ease-out",fill:"backwards"})});
+  $$("#hmLayer .hg").forEach(e=>e.animate([{opacity:0},{opacity:1}],{duration:420,delay:260,fill:"backwards"}));
+ }
  hmPaint();
  HM.cam={x:0,y:0,w:W,h:H};HM.tgt={...HM.cam};
  if(HM.pendingB!=null){HM.filter=HM.pendingB;HM.pendingB=null}
@@ -252,56 +262,54 @@ function hmUpdate(){
 function applyCam(fast){
  const c=HM.cam,W=HM.W,H=HM.H,s=Math.min(W/c.w,H/c.h),tx=W/2-(c.x+c.w/2)*s,ty=H/2-(c.y+c.h/2)*s;
  HM.s=s;$("#hmLayer").style.transform=`translate(${tx}px,${ty}px) scale(${s})`;
- if(fast)return;
  for(const n of HM.items){const el=n.el;if(!el)continue;const w=n.w*s,h=n.h*s,lv=w>78&&h>58?3:w>40&&h>30?2:w>20&&h>16?1:0;if(el.dataset.lv!=lv)el.dataset.lv=lv}
- hmFocus();
+ if(!fast)hmFocus();
 }
 function hmFocus(){
  const g=HM.scope?HM.groups[0]:null,cr=$("#crumb");
  cr.hidden=!g;if(g)$("#hmCrumb").innerHTML=`Tudo <i style="opacity:.5">•</i> ${esc(g.name)} <span class="${cls(g.ch)}" style="font-weight:600">${pct(g.ch)}</span> <small style="color:var(--mut);font-weight:500">· ${g.kids.length} ativos</small>`;
 }
 const hmFull=()=>({x:0,y:0,w:HM.W,h:HM.H});
-function camTo(r,ms=600){
- cancelAnimationFrame(HM.raf);const a={...HM.cam},t0=performance.now();HM.tgt={...r};
- if(RMQ.matches)ms=0;
- const step=n=>{const k=ms?clamp((n-t0)/ms,0,1):1,e=1-Math.pow(1-k,3);HM.cam=lerpRect(a,r,e);applyCam(k<1);if(k<1)HM.raf=requestAnimationFrame(step)};
- HM.raf=requestAnimationFrame(step);
+const RMQ=matchMedia("(prefers-reduced-motion: reduce)");
+/* câmera suave: a visão persegue o alvo (zoom/arraste), como em mapas */
+function camTo(r){
+ HM.tgt={...r};
+ if(RMQ.matches){cancelAnimationFrame(HM.raf);HM.raf=0;HM.cam={...r};applyCam();return}
+ if(!HM.raf)HM.raf=requestAnimationFrame(camTick);
 }
-const RMQ=matchMedia("(prefers-reduced-motion: reduce)"),EASE="cubic-bezier(.65,0,.25,1)",MS=560;
-const fillT=g=>{const sx=HM.W/g.w,sy=HM.H/g.h;return `translate(${-g.x*sx}px,${-g.y*sy}px) scale(${sx},${sy})`};
+function camTick(){
+ HM.raf=0;const c=HM.cam,t=HM.tgt;let done=true;
+ for(const p of["x","y","w","h"]){const d=t[p]-c[p];if(Math.abs(d)>.2){c[p]+=d*.22;done=false}else c[p]=t[p]}
+ applyCam(!done);
+ if(!done)HM.raf=requestAnimationFrame(camTick);
+}
+/* entrar/sair de um setor: os quadrados se movem e crescem até o novo lugar */
 function hmZoomGroup(gi){
  if(HM.zooming)return;
- HM.pin=null;hmTipHide(true);cancelAnimationFrame(HM.raf);
- const l=$("#hmLayer"),ms=RMQ.matches?0:MS;
- if(gi>=0){ // entrar no setor: a câmera "mergulha" até o setor preencher a tela
+ HM.pin=null;hmTipHide(true);
+ if(HM.s>1.01){cancelAnimationFrame(HM.raf);HM.raf=0;HM.cam=hmFull();HM.tgt={...HM.cam};applyCam()}
+ const ms=RMQ.matches?0:620,snap=()=>new Map(HM.items.map(n=>[n.c.id,{x:n.x,y:n.y,w:n.w,h:n.h}]));
+ const done=()=>{HM.zooming=true;setTimeout(()=>{HM.zooming=false},ms+60)};
+ if(gi>=0){
   const g=HM.groups[gi];if(!g)return;
-  if(HM.s>1.01){HM.cam=hmFull();applyCam(true)}
-  HM.zooming=true;const base=l.style.transform;
+  const from=snap();
   HM.items.forEach(n=>{if(n.gi!==gi&&n.el)n.el.style.opacity=0});
   $$("#hmLayer .hg").forEach((e,i)=>{if(i!==gi)e.style.opacity=0});
-  const a=l.animate([{transform:base},{transform:fillT(g)}],{duration:ms,easing:EASE,fill:"forwards"});
-  a.finished.then(()=>{HM.scope=g.name;HM.noAnim=1;hmBuild();HM.noAnim=0;a.cancel();hmSave()}).catch(()=>{}).finally(()=>{HM.zooming=false});
- }else{ // sair: o setor volta ao lugar dele e o resto reaparece
-  const name=HM.scope;HM.scope=null;HM.noAnim=1;hmBuild();HM.noAnim=0;hmSave();
-  const idx=HM.groups.findIndex(g=>g.name===name),g=HM.groups[idx];if(!g||!ms)return;
   HM.zooming=true;
-  const a=l.animate([{transform:fillT(g)},{transform:l.style.transform}],{duration:ms,easing:EASE});
-  HM.items.forEach(n=>{if(n.gi!==idx&&n.el)n.el.animate([{opacity:0},{opacity:1}],{duration:ms,easing:EASE})});
-  $$("#hmLayer .hg").forEach((e,i)=>{if(i!==idx)e.animate([{opacity:0},{opacity:1}],{duration:ms,easing:EASE})});
-  a.finished.catch(()=>{}).finally(()=>{HM.zooming=false});
+  setTimeout(()=>{HM.scope=g.name;hmBuild(ms?from:null);hmSave();done()},ms?220:0);
+ }else{
+  const from=snap();HM.scope=null;hmBuild(ms?from:null);hmSave();done();
  }
 }
 function hmZoomBy(f,px,py){
  if(HM.zooming)return;
- const c=HM.tgt||HM.cam,s2=clamp(HM.W/c.w*f,1,14),w=HM.W/s2,h=HM.H/s2;
+ const c=HM.cam,t=HM.tgt||c,s2=clamp(HM.W/t.w*f,1,14),w=HM.W/s2,h=HM.H/s2;
  let nx,ny;
- if(px==null){nx=c.x+c.w/2-w/2;ny=c.y+c.h/2-h/2}
- else{ // mantém o ponto sob o cursor fixo
-  const rx=px/HM.W,ry=py/HM.H;nx=c.x+rx*c.w-rx*w;ny=c.y+ry*c.h-ry*h}
- 
- camTo({x:clamp(nx,0,HM.W-w),y:clamp(ny,0,HM.H-h),w,h},300);
+ if(px==null){nx=t.x+t.w/2-w/2;ny=t.y+t.h/2-h/2}
+ else{const rx=px/HM.W,ry=py/HM.H;nx=c.x+rx*c.w-rx*w;ny=c.y+ry*c.h-ry*h} // ponto sob o cursor fica parado
+ camTo({x:clamp(nx,0,HM.W-w),y:clamp(ny,0,HM.H-h),w,h});
 }
-function hmResetZoom(){HM.pin=null;hmTipHide(true);camTo(hmFull(),450)}
+function hmResetZoom(){HM.pin=null;hmTipHide(true);camTo(hmFull())}
 
 /* tooltip, cliques e arraste */
 function hmTipShow(n,x,y,pin){
@@ -321,7 +329,7 @@ function hmTipHide(force){if(HM.pin&&!force)return;HM.pin=null;$("#hmTip").style
  const pos=e=>{const r=st.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
  st.addEventListener("pointermove",e=>{
   if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
-   if(!drag.moved&&Math.hypot(dx,dy)>5&&HM.s>1.02){drag.moved=true;st.classList.add("drag");cancelAnimationFrame(HM.raf);hmTipHide(true)}
+   if(!drag.moved&&Math.hypot(dx,dy)>5&&HM.s>1.02){drag.moved=true;st.classList.add("drag");cancelAnimationFrame(HM.raf);HM.raf=0;hmTipHide(true)}
    if(drag.moved){const c=drag.cam;HM.cam={x:clamp(c.x-dx/HM.s,0,HM.W-c.w),y:clamp(c.y-dy/HM.s,0,HM.H-c.h),w:c.w,h:c.h};HM.tgt={...HM.cam};applyCam(true)}
    return}
   if(HM.pin||e.pointerType==="touch")return;
@@ -337,7 +345,7 @@ function hmTipHide(force){if(HM.pin&&!force)return;HM.pin=null;$("#hmTip").style
   if(t){const[x,y]=pos(e);HM.pin=null;hmTipShow(HM.items[+t.dataset.i],x,y,true);HM.pin=true;return}
   if(!e.target.closest(".tip"))hmTipHide(true);
  });
- st.addEventListener("wheel",e=>{e.preventDefault();const[x,y]=pos(e);hmZoomBy(e.deltaY<0?1.25:.8,x,y)},{passive:false});
+ st.addEventListener("wheel",e=>{e.preventDefault();const[x,y]=pos(e),dy=clamp(e.deltaMode===1?e.deltaY*33:e.deltaY,-300,300);hmZoomBy(Math.exp(-dy*(e.ctrlKey?.01:.0016)),x,y)},{passive:false});
  $("#hmBack").onclick=()=>hmZoomGroup(-1);
  $("#hmIn").onclick=()=>hmZoomBy(1.6);$("#hmOut").onclick=()=>hmZoomBy(1/1.6);$("#hmReset").onclick=hmResetZoom;
  $("#hmFull").onclick=()=>{const el=$("#wrap");document.fullscreenElement?document.exitFullscreen():el.requestFullscreen&&el.requestFullscreen()};

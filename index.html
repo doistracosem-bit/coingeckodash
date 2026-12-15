@@ -230,7 +230,7 @@ dialog p{color:var(--mut);font-size:13px}
 <header class="pill-nav">
  <a class="logo" href="#top" aria-label="CoinGecko"><img class="lg-d" src="assets/coingecko-on-dark.svg" alt="CoinGecko"><img class="lg-l" src="assets/coingecko-on-light.svg" alt="CoinGecko"></a>
  <nav id="nav" aria-label="Navegação principal">
-  <a href="#visao" class="on">Visão geral</a><a href="#ativos">Mercado</a><a href="mapa.html">Mapa de calor</a><a href="#ferramentas">Ferramentas</a><a href="#carteira">Carteira</a><a href="#explorar">Explorar</a>
+  <a href="#visao" class="on">Visão geral</a><a href="#ativos">Mercado</a><a href="mapa.html">Mapa de calor</a><a href="#ferramentas">Ferramentas</a><a href="carteira.html">Carteira</a><a href="#explorar">Explorar</a>
  </nav>
  <span class="sep"></span>
  <label class="nsearch" title="Buscar (Ctrl+K)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="q" placeholder="Buscar no painel" aria-label="Buscar ativos e recursos"></label>
@@ -318,36 +318,7 @@ dialog p{color:var(--mut);font-size:13px}
  </div>
 </section>
 
-<section id="carteira">
- <div class="hd"><div><h2 class="st">Minha carteira</h2><div class="sub">Registre transações manualmente. As carteiras ficam neste navegador.</div></div></div>
- <div class="grid" style="grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr)">
-  <div class="card"><h2>Operação</h2>
-   <label for="wsel">Carteira</label><select id="wsel"></select>
-   <div style="display:flex;gap:8px;margin-top:8px"><input id="wname" placeholder="Nome da nova carteira"><button class="btn" id="wadd" style="white-space:nowrap">Criar</button></div>
-   <div class="seg" data-for="op" style="margin-top:12px;width:100%"><button class="on" style="flex:1">Compra</button><button style="flex:1">Venda</button></div>
-   <label for="tas">Ativo</label><select id="tas"></select>
-   <label for="tq">Quantidade</label><input id="tq" type="number" min="0" step="any">
-   <label for="tp">Preço unitário (USD)</label><input id="tp" type="number" min="0" step="any">
-   <div style="margin-top:12px"><button class="btn p" id="tadd">Registrar transação</button></div></div>
-  <div class="card">
-   <div class="grid" style="grid-template-columns:1fr 1fr"><div><div class="sub">Saldo estimado</div><div class="big" id="wbal">US$ 0,00</div></div>
-   <div><div class="sub">Resultado total</div><div class="big" id="wpl">US$ 0,00</div></div></div>
-   <div class="tw" style="margin-top:8px"><table style="min-width:420px"><thead><tr><th>Ativo</th><th>Quantidade</th><th>Saldo</th><th>Resultado</th></tr></thead><tbody id="wpos"></tbody></table></div>
-   <div id="walloc" style="margin-top:12px"></div></div>
-  <div class="card"><h2>Histórico de transações</h2><div id="whist" style="margin-top:6px"></div></div>
- </div>
- <div class="card" style="margin-top:14px"><h2>Simular cenário</h2>
-  <div class="sub">Veja quanto um aporte teria rendido no passado ou projete uma variação de preço.</div>
-  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">
-   <div><label for="sa">Ativo</label><select id="sa"></select></div>
-   <div><label for="sv">Valor investido (USD)</label><input id="sv" type="number" min="0" step="any" value="1000"></div>
-   <div><label for="sd">Período histórico</label><select id="sd"><option value="30">30 dias</option><option value="90" selected>90 dias</option><option value="365">1 ano</option></select></div>
-   <div><label for="sp">Cenário futuro (%)</label><input id="sp" type="number" step="any" value="20"></div>
-  </div>
-  <div class="qa" style="margin-top:14px"><button class="btn p" id="shist" style="width:auto">Simular histórico</button><button class="btn" id="sproj">Projetar cenário</button></div>
-  <div class="res" id="sres"></div><div class="cw" id="sch" style="display:none"></div>
- </div>
-</section>
+
 
 <section id="explorar">
  <div class="hd"><div><h2 class="st">Explore o CoinGecko</h2><div class="sub">Acesse os rankings completos, dados atualizados e serviços do CoinGecko.</div></div></div>
@@ -465,7 +436,7 @@ function spark(arr,up,w=100,h=40){if(!arr||arr.length<2)return"";const mn=Math.m
  return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><path d="${p}L${w} ${h}L0 ${h}Z" fill="${c}" opacity=".12"/><path d="${p}" fill="none" stroke="${c}" stroke-width="1.8" vector-effect="non-scaling-stroke"/></svg>`}
 
 /* ---------- render ---------- */
-function renderAll(soft){renderHead();tryCount();renderAnalytics();renderGlobalChart();renderMov();renderComp();renderTable();renderTools();renderWallet();renderTicker();renderHero()}
+function renderAll(soft){renderHead();tryCount();renderAnalytics();renderGlobalChart();renderMov();renderComp();renderTable();renderTools();renderTicker();renderHero()}
 function renderHead(){
  const g=state.global,mc=g.total_market_cap.usd,ch=g.market_cap_change_percentage_24h_usd,vol=g.total_volume.usd,btc=g.market_cap_percentage.btc,f=state.fng;
  const fl=f==null?"—":f<25?"Medo extremo":f<45?"Medo":f<55?"Neutro":f<75?"Ganância":"Ganância extrema";
@@ -560,7 +531,7 @@ function renderTools(){
  if(!$("#cf").children.length){const al=ASSETS.map(a=>[a[0],`${a[2]} (${a[1]})`]);
   $("#cf").innerHTML=opt(CUR);$("#ct").innerHTML=opt(CUR);$("#cf").value="bitcoin";$("#ct").value="brl";
   $("#ka").innerHTML=opt(al);$("#kb").innerHTML=opt(al);$("#ka").value="ethereum";$("#kb").value="bitcoin";
-  $("#tas").innerHTML=opt(al);$("#sa").innerHTML=opt(al);$("#anA").innerHTML=opt(al)}
+  $("#anA").innerHTML=opt(al)}
  convert();compare();
 }
 function convert(){
@@ -575,34 +546,6 @@ function compare(){
  const sup=ca.circulating_supply||ca.market_cap/ca.current_price,p=cb.market_cap/sup;
  $("#kres").innerHTML=`${money(p)} por ${ca.symbol.toUpperCase()}<br><small class="sub">${fmtN(p/ca.current_price)}× o preço atual</small>`;
 }
-
-/* ---------- carteira ---------- */
-let W=JSON.parse(localStorage.gp_wallets||'{"Principal":[]}');
-const saveW=()=>localStorage.gp_wallets=JSON.stringify(W);
-function renderWallet(){
- const cur=$("#wsel").value||Object.keys(W)[0];
- $("#wsel").innerHTML=Object.keys(W).map(n=>`<option ${n===cur?"selected":""}>${esc(n)}</option>`).join("");
- const tx=W[$("#wsel").value]||[],pos={};
- tx.forEach(t=>{const p=pos[t.id]??={q:0,cost:0};if(t.op==="buy"){p.q+=t.q;p.cost+=t.q*t.p}else{const avg=p.q?p.cost/p.q:0;p.q-=t.q;p.cost-=avg*t.q}});
- let bal=0,pl=0;const list=Object.entries(pos).filter(([,p])=>p.q>1e-12).map(([id,p])=>{const v=p.q*((refKey(id)||{}).current_price||0),r=v-p.cost;bal+=v;pl+=r;return{id,q:p.q,v,r}});
- $("#wpos").innerHTML=list.map(x=>`<tr><td>${esc(x.id)}</td><td>${fmtN(x.q,6)}</td><td>${money(x.v)}</td><td class="${cls(x.r)}">${money(x.r)}</td></tr>`).join("")||`<tr><td colspan="4" class="empty">Registre uma compra para acompanhar sua primeira posição.</td></tr>`;
- $("#wbal").textContent=money(bal);$("#wpl").textContent=money(pl);$("#wpl").className="big "+cls(pl);
- $("#walloc").innerHTML=list.map(x=>{const s=bal?x.v/bal*100:0;return `<div style="margin-top:10px"><div style="display:flex;justify-content:space-between"><span>${esc(x.id)}</span><span class="sub">${fmtN(s,1)}%</span></div><div class="prog"><i style="width:${s}%"></i></div></div>`}).join("");
- $("#whist").innerHTML=tx.length?tx.slice().reverse().map(t=>`<div class="row"><div class="av ${t.op==="buy"?"":"down"}">${t.op==="buy"?"↗":"↙"}</div><div class="n"><b>${t.op==="buy"?"Compra":"Venda"} · ${esc(t.id)}</b><small>${fmtN(t.q,6)} × US$ ${fmtN(t.p)}</small></div></div>`).join(""):`<div class="empty">Sem transações.</div>`;
-}
-
-/* ---------- simulador ---------- */
-$("#shist").onclick=async()=>{
- const id=$("#sa").value,v=+$("#sv").value,d=+$("#sd").value;if(!(v>0))return $("#sres").textContent="Informe um valor investido.";
- $("#sres").textContent="Buscando histórico…";
- try{const pts=state.demo?fakeSeries(refKey(id).current_price,d,3):(await cached(`s${id}${d}`,async()=>(await api(`/coins/${id}/market_chart?vs_currency=usd&days=${d}&interval=daily`)).prices));
-  const p0=pts[0][1],p1=pts[pts.length-1][1],val=v*p1/p0,ret=(val/v-1)*100;let pk=0,dd=0;pts.forEach(p=>{pk=Math.max(pk,p[1]);dd=Math.min(dd,p[1]/pk-1)});
-  $("#sres").innerHTML=`${money(v)} → <span class="${cls(ret)}">${money(val)} (${pct(ret)})</span><br><small class="sub">Maior queda no período: ${pct(dd*100)}${state.demo?" · dados de demonstração":""}</small>`;
-  $("#sch").style.display="block";area($("#sch"),pts.map(p=>[p[0],v*p[1]/p0*rate()]),{key:Date.now(),color:ret>=0?"var(--up)":"var(--down)",fmt:x=>sym()+fmtN(x),axis:x=>fmtN(x,0)});
- }catch{$("#sres").textContent="Não foi possível buscar o histórico agora (limite da API). Tente de novo em instantes."}
-};
-$("#sproj").onclick=()=>{const v=+$("#sv").value,p=+$("#sp").value;if(!(v>0))return $("#sres").textContent="Informe um valor investido.";
- $("#sch").style.display="none";const val=v*(1+p/100);$("#sres").innerHTML=`${money(v)} → <span class="${cls(p)}">${money(val)} (${pct(p)})</span><br><small class="sub">Projeção simples, sem garantia de resultado.</small>`};
 
 /* ---------- explorar ---------- */
 const B="https://www.coingecko.com/pt-br";
@@ -634,10 +577,6 @@ $("#prev").onclick=()=>goPage(state.page-1);$("#next").onclick=()=>goPage(state.
 ["cq","cf","ct"].forEach(i=>$("#"+i).addEventListener("input",convert));
 $("#swap").onclick=()=>{const a=$("#cf").value;$("#cf").value=$("#ct").value;$("#ct").value=a;convert()};
 ["ka","kb"].forEach(i=>$("#"+i).addEventListener("change",compare));
-$("#wsel").onchange=renderWallet;
-$("#wadd").onclick=()=>{const n=$("#wname").value.trim();if(!n||W[n])return;W[n]=[];saveW();$("#wname").value="";$("#wsel").value=n;renderWallet()};
-$("#tadd").onclick=()=>{const q=+$("#tq").value,p=+$("#tp").value;if(!(q>0&&p>=0))return alert("Informe quantidade e preço válidos.");
- W[$("#wsel").value].push({id:$("#tas").value,op:state.op==="Compra"?"buy":"sell",q,p});saveW();$("#tq").value="";$("#tp").value="";renderWallet()};
 const dlg=$("#cfg");
 function openCfg(){$("#ctype").value=cfg.type;$("#ckey").value=cfg.key;$("#cmsg").textContent="";dlg.showModal()}
 $("#openCfg").onclick=openCfg;$("#openCfg2").onclick=openCfg;$("#cclose").onclick=()=>dlg.close();
@@ -645,7 +584,7 @@ $("#csave").onclick=async()=>{cfg.type=$("#ctype").value;cfg.key=$("#ckey").valu
  Object.keys(cache).forEach(k=>delete cache[k]);$("#cmsg").textContent="Testando conexão…";
  try{await api("/ping");$("#cmsg").textContent="Conectado!";setTimeout(()=>dlg.close(),600);schedule();refresh()}
  catch(e){$("#cmsg").textContent="Falha na conexão ("+e.message+"). Confira o plano e a chave."}};
-const secs=["visao","ativos","mapa","ferramentas","carteira","explorar"];
+const secs=["visao","ativos","mapa","ferramentas","explorar"];
 addEventListener("scroll",()=>{let cur=secs[0];secs.forEach(s=>{if($("#"+s).getBoundingClientRect().top<150)cur=s});
  $$("#nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+cur))},{passive:true});
 const INTERVAL=()=>state.proxy?(state.proxy.keyed?15000:30000):hasKey()?15000:60000;let timer;

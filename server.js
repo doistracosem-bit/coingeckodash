@@ -88,6 +88,9 @@ http.createServer(async (req, res) => {
     if (p === "/mapa" || p === "/mapa.html")
       return send(res, 200, fs.readFileSync(path.join(__dirname, "mapa.html")), "text/html; charset=utf-8", { "cache-control": "no-cache" });
 
+    if (p === "/carteira" || p === "/carteira.html")
+      return send(res, 200, fs.readFileSync(path.join(__dirname, "carteira.html")), "text/html; charset=utf-8", { "cache-control": "no-cache" });
+
     const A = p.match(/^\/assets\/(coingecko-[a-z-]+\.svg)$/);
     if (A) return send(res, 200, fs.readFileSync(path.join(__dirname, "assets", A[1])), "image/svg+xml", { "cache-control": "public, max-age=86400" });
 

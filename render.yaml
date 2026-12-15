@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: gecko-pulse
+    runtime: node
+    plan: free
+    buildCommand: echo "sem dependências"
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: CG_PLAN
+        value: demo        # troque para "pro" se sua chave for do plano pago
+      - key: CG_API_KEY
+        sync: false        # o Render pede o valor no painel; não fica no repositório
+      - key: RATE_LIMIT
+        value: "120"

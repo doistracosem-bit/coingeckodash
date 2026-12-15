@@ -1,0 +1,9 @@
+{
+  "name": "gecko-pulse",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Radar de mercado cripto com proxy seguro para a API da CoinGecko",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}

@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa de calor cripto · Gecko Pulse</title>
+<script>try{document.documentElement.dataset.theme=localStorage.gp_theme||"dark"}catch(e){}</script>
+<style>
+:root{--bg:#030807;--side:#07110e;--card:rgba(255,255,255,.03);--card2:rgba(255,255,255,.07);--line:rgba(110,255,200,.14);--tx:#eef6f2;--mut:#8aa097;--acc:#2ee6a6;--accbg:rgba(46,230,166,.12);--up:#2ee6a6;--down:#ff6b7a;--stage:#0a0f0d;--gap:#0a0f0d;--gt:#c3d0ca}
+[data-theme=light]{--bg:#ffffff;--side:#ffffff;--card:#ffffff;--card2:#f1f5f3;--line:#d8e3de;--tx:#0b1a14;--mut:#587067;--acc:#0e9f73;--accbg:rgba(14,159,115,.12);--up:#0e9f73;--down:#d8394a;--stage:#ffffff;--gap:#ffffff;--gt:#1b2a24}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font:14px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+a{color:inherit;text-decoration:none}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.up{color:var(--up)}.down{color:var(--down)}
+
+.top{display:flex;align-items:center;gap:14px;padding:10px 18px;flex:none}
+.logo{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--acc),#2d9cdb);display:grid;place-items:center;color:#04140e;font-weight:900;flex:none}
+.top h1{font-size:22px;font-weight:700;margin:0;letter-spacing:-.01em}
+.top .sp{flex:1}
+.back{padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card2);font-weight:700;font-size:13px;transition:.2s;white-space:nowrap}
+.back:hover{border-color:var(--acc);color:var(--acc)}
+.ib2{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card2);display:grid;place-items:center;font-size:17px;font-weight:700;color:var(--tx);transition:.2s;flex:none}
+.ib2:hover{border-color:var(--acc);color:var(--acc)}
+
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:0 18px 10px;flex:none}
+.sel{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;background:var(--card2);padding:4px 10px 4px;min-width:0}
+.sel span{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:700}
+.sel select{border:0;background:none;outline:0;padding:0 14px 0 0;font-size:14px;font-weight:600;color:var(--tx);cursor:pointer}
+.sel select option{background:#0c1612;color:#eef6f2}
+[data-theme=light] .sel select option{background:#fff;color:#14231d}
+.sel:hover{border-color:var(--acc)}
+.tools{margin-left:auto;display:flex;gap:6px}
+.crumb{display:flex;align-items:center;gap:8px;font-weight:700;padding:0 18px 8px;min-height:36px;flex:none}
+.crumb .ib2{width:28px;height:28px;border-radius:8px;font-size:15px}
+.crumb[hidden]{display:flex;visibility:hidden}
+
+.wrap{flex:1;min-height:0;display:flex;flex-direction:column;background:var(--bg);padding:0 8px}
+.stage{position:relative;flex:1;min-height:0;overflow:hidden;background:var(--stage);cursor:grab;touch-action:none;user-select:none;border-radius:6px}
+.stage.drag{cursor:grabbing}
+.layer{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.hg{position:absolute;transition:opacity .45s}
+.hgt{position:absolute;left:0;right:0;top:0;display:flex;gap:7px;align-items:center;padding:0 5px;font-size:13px;font-weight:600;color:var(--gt);cursor:pointer;overflow:hidden;white-space:nowrap}
+.hgt:hover{color:var(--acc)}.hgt b{font-weight:700}.hgt i{font-style:normal;opacity:.7}
+.ht{position:absolute;border:1px solid var(--gap);overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#fff;text-align:center;line-height:1.1;cursor:pointer;animation:tin .6s both cubic-bezier(.2,.8,.2,1);transition:opacity .45s,filter .2s,background-color .6s}
+@keyframes tin{from{opacity:0;transform:scale(.7)}}
+.ht:hover{filter:brightness(1.15);z-index:3;box-shadow:inset 0 0 0 2px #fff}
+.ht .l,.ht .s,.ht .p{display:none}
+.ht[data-lv="1"] .l,.ht[data-lv="3"] .l{display:grid}
+.ht[data-lv="2"] .s,.ht[data-lv="2"] .p,.ht[data-lv="3"] .s,.ht[data-lv="3"] .p{display:block}
+.ht .l{width:var(--ls);height:var(--ls);border-radius:50%;object-fit:cover;background:rgba(255,255,255,.22);place-items:center;font-weight:800;font-size:.6em;flex:none}
+.ht .s{font-weight:700;font-size:1em}.ht .p{font-size:.8em;font-weight:500;font-variant-numeric:tabular-nums}
+.ht.nohit{opacity:.1}.hg.off{opacity:.12}.ht.off{opacity:.1}
+.ht.noa{animation:none}
+.ht.flash{animation:hf .9s}@keyframes hf{50%{filter:brightness(1.5)}}
+.tip{position:absolute;display:none;width:250px;padding:12px 14px;border-radius:12px;background:var(--side);color:var(--tx);border:1px solid var(--line);z-index:6;font-size:12.5px;box-shadow:0 14px 44px rgba(0,0,0,.45);pointer-events:none}
+.tip.pin{pointer-events:auto}
+.tip .th{display:flex;gap:8px;align-items:center;margin-bottom:6px}.tip .th img{width:24px;height:24px;border-radius:50%}
+.tip .th small{color:var(--mut)}
+.tip .pr{font-size:20px;font-weight:300;margin-bottom:6px}
+.tip .r{display:flex;justify-content:space-between;padding:2px 0;color:var(--mut)}.tip .r b{color:var(--tx);font-weight:600}
+.tip a{display:block;margin-top:8px;color:var(--acc);font-weight:700}
+.msg{position:absolute;inset:0;display:none;place-items:center;text-align:center;color:var(--mut);padding:20px}
+.note{position:absolute;right:10px;bottom:8px;font-size:11.5px;color:var(--mut);background:var(--side);border:1px solid var(--line);border-radius:999px;padding:3px 10px;display:none;z-index:4}
+.legend{display:flex;gap:0;flex:none;padding:10px 8px 14px}
+.legend button{flex:1;border:0;background:none;padding:0;color:var(--mut);font-size:12px;font-variant-numeric:tabular-nums;text-align:center;transition:.2s}
+.legend button i{display:block;height:9px;margin-top:5px;transition:transform .2s}
+.legend button:hover i,.legend button.on i{transform:scaleY(1.7)}
+.legend button.on{color:var(--tx);font-weight:700}
+.wrap:fullscreen{background:var(--bg);padding:12px}
+@media(max-width:760px){.top h1{font-size:17px}.back span{display:none}.sel select{max-width:42vw}.tools{margin-left:0}.bar{padding:0 10px 8px}.top{padding:8px 10px}}
+@media(prefers-reduced-motion:reduce){.ht{animation:none}}
+</style>
+</head>
+<body>
+<header class="top">
+ <a class="logo" href="./" aria-label="Gecko Pulse">G</a>
+ <h1>Mapa de calor cripto</h1>
+ <span class="sp"></span>
+ <button class="ib2" id="theme" type="button" aria-label="Alternar tema" title="Alternar tema">◐</button>
+ <a class="back" href="./#visao">← <span>Voltar ao painel</span></a>
+</header>
+<div class="bar">
+ <label class="sel"><span>Fonte</span><select id="hmSrc"><option value="top100">Top 100 criptoativos</option><option value="top50">Top 50 criptoativos</option><option value="nostable">Top 100 sem stablecoins</option><option value="fav">Meus favoritos ★</option></select></label>
+ <label class="sel"><span>Tamanho</span><select id="hmSize"><option value="cap">Capitalização</option><option value="volume">Volume 24h</option></select></label>
+ <label class="sel"><span>Cor</span><select id="hmColor"><option value="1h">Variação 1h</option><option value="24h" selected>Variação 24h</option><option value="7d">Variação 7d</option><option value="30d">Variação 30d</option></select></label>
+ <label class="sel"><span>Agrupar por</span><select id="hmGroup"><option value="sector">Setor</option><option value="tier">Faixa de capitalização</option><option value="none">Sem agrupamento</option></select></label>
+ <div class="tools">
+  <button class="ib2" id="hmIn" type="button" title="Ampliar" aria-label="Ampliar">+</button>
+  <button class="ib2" id="hmOut" type="button" title="Reduzir" aria-label="Reduzir">−</button>
+  <button class="ib2" id="hmReset" type="button" title="Reiniciar zoom" aria-label="Reiniciar zoom">⟲</button>
+  <button class="ib2" id="hmShare" type="button" title="Copiar link desta visão" aria-label="Copiar link">🔗</button>
+  <button class="ib2" id="hmFull" type="button" title="Tela cheia" aria-label="Tela cheia">⛶</button>
+ </div>
+</div>
+<div class="crumb" id="crumb" hidden><button class="ib2" id="hmBack" type="button" aria-label="Voltar para Tudo">‹</button><span id="hmCrumb"></span></div>
+<div class="wrap" id="wrap">
+ <div class="stage" id="hmStage">
+  <div class="layer" id="hmLayer"></div>
+  <div class="tip" id="hmTip"></div>
+  <div class="msg" id="hmMsg"></div>
+  <div class="note" id="hmNote"></div>
+ </div>
+ <div class="legend" id="hmLegend" aria-label="Legenda do mapa de calor"></div>
+</div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const j=(k,d)=>{try{return JSON.parse(localStorage[k]||d)}catch{return JSON.parse(d)}};
+const cfg=Object.assign({type:"public",key:""},j("gp_cfg","{}"));
+const favs=j("gp_favs","[]");
+const state={proxy:null,demo:false};
+const fmtN=(n,d=2)=>n==null||isNaN(n)?"—":n.toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d});
+const money=v=>"US$ "+fmtN(v,Math.abs(v)<1?4:2);
+const big=v=>{const a=Math.abs(v),s="US$ ";if(a>=1e12)return s+fmtN(v/1e12)+" tri";if(a>=1e9)return s+fmtN(v/1e9)+" bi";if(a>=1e6)return s+fmtN(v/1e6)+" mi";return s+fmtN(v)};
+const pct=v=>v==null||isNaN(v)?"—":(v>0?"+":v<0?"−":"")+fmtN(Math.abs(v))+"%";
+const cls=v=>v>=0?"up":"down";
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* tema compartilhado com o painel */
+$("#theme").onclick=()=>{const d=document.documentElement,n=d.dataset.theme==="dark"?"light":"dark";d.dataset.theme=n;try{localStorage.gp_theme=n}catch{}};
+
+/* API (proxy do servidor ou CoinGecko direto) */
+async function detectProxy(){try{const r=await fetch("/api/health",{signal:AbortSignal.timeout(2500)});const x=await r.json();if(x&&x.ok)state.proxy=x}catch{}}
+function api(path){
+ if(state.proxy)return fetch("/api/cg"+path,{signal:AbortSignal.timeout(9000)}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
+ const pro=cfg.type==="pro"&&cfg.key,h={};
+ if(cfg.type!=="public"&&cfg.key)h[pro?"x-cg-pro-api-key":"x-cg-demo-api-key"]=cfg.key;
+ return fetch((pro?"https://pro-api.coingecko.com":"https://api.coingecko.com")+"/api/v3"+path,{headers:h,signal:AbortSignal.timeout(9000)}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
+}
+const DEMO=[["bitcoin","btc","Bitcoin",44096,-15.32,-26.85,887.21e9],["tether","usdt","Tether",.9988,.02,-.05,172.47e9],["ethereum","eth","Ethereum",1390.91,-12.53,-16.98,170.07e9],["usd-coin","usdc","USDC",.9993,.03,-.05,68.3e9],["binancecoin","bnb","BNB",429.09,-16.42,-22.93,56.42e9],["ripple","xrp","XRP",.7237,-14.82,-24.27,45.96e9],["solana","sol","Solana",56.22,-17.51,-22.15,33.34e9],["dogecoin","doge","Dogecoin",.0456,-18.72,-21.54,7.16e9],["chainlink","link","Chainlink",7.35,-14.27,-21.76,5.64e9],["cardano","ada","Cardano",.1189,-15.37,-20.33,4.47e9],["sui","sui","Sui",1.2,-15.23,-20,4e9],["avalanche-2","avax","Avalanche",12.4,-12.84,-18,5e9]].map((d,i)=>({id:d[0],symbol:d[1],name:d[2],image:"",current_price:d[3],market_cap:d[6],total_volume:d[6]*.06,market_cap_rank:i+1,price_change_percentage_1h_in_currency:d[4]*.15,price_change_percentage_24h_in_currency:d[4],price_change_percentage_7d_in_currency:d[5],price_change_percentage_30d_in_currency:d[5]*1.8}));
+
+/* ===== treemap ===== */
+const HMF={"1h":"price_change_percentage_1h_in_currency","24h":"price_change_percentage_24h_in_currency","7d":"price_change_percentage_7d_in_currency","30d":"price_change_percentage_30d_in_currency"};
+const HMTH={"1h":[.5,1,2],"24h":[2,5,10],"7d":[5,10,20],"30d":[10,25,50]};
+const BCOL=["#9c1d2b","#e03545","#f0858a","#6a7480","#59c492","#22a673","#0c7c58"];
+const SECT={};
+[["Moedas base (L1)","bitcoin ethereum solana cardano avalanche-2 tron near polkadot aptos sui cosmos algorand internet-computer hedera-hashgraph the-open-network kaspa sei-network injective-protocol celestia mantle stacks starknet arbitrum optimism matic-network polygon-ecosystem-token vechain eos flow-token mina-protocol"],
+ ["Pagamentos","ripple stellar litecoin bitcoin-cash dash nano xdce-crowd-sale ripple-usd bitcoin-cash-sv ethereum-classic"],
+ ["Privacidade","monero zcash"],
+ ["Memecoins","dogecoin shiba-inu pepe bonk dogwifcoin floki official-trump fartcoin pudgy-penguins mog-coin brett-based popcat"],
+ ["DeFi","uniswap aave maker lido-dao curve-dao-token hyperliquid ethena jupiter-exchange-solana pendle raydium compound-governance-token synthetix-network-token 1inch sushi dydx-chain gmx morpho"],
+ ["IA e infraestrutura","chainlink the-graph render-token bittensor fetch-ai artificial-superintelligence-alliance arweave filecoin theta-token livepeer akash-network worldcoin-wld virtual-protocol"],
+ ["Exchanges","binancecoin leo-token okb crypto-com-chain whitebit bitget-token gatechain-token kucoin-shares mx-token htx-dao"],
+ ["Ativos reais (RWA)","tether-gold pax-gold figure-heloc ondo-finance blackrock-usd-institutional-digital-liquidity-fund ousg"],
+ ["Stablecoins","tether usd-coin usds ethena-usde dai first-digital-usd usdd paypal-usd true-usd usd1-wlfi global-dollar usdt0 usdx"]
+].forEach(([n,ids])=>ids.split(" ").forEach(i=>SECT[i]=n));
+function hmSector(c){
+ if(SECT[c.id])return SECT[c.id];
+ if(/wrapped|staked|steth|weth|restaked/.test(c.id))return "Wrapped e staking";
+ const p=c.current_price,s=(c.symbol||"").toLowerCase();
+ if(p>.97&&p<1.03&&(/usd|dai/.test(s))&&Math.abs(c.price_change_percentage_7d_in_currency||0)<2)return "Stablecoins";
+ return "Outros";
+}
+const hmTier=c=>c.market_cap>1e11?"Mega (> US$ 100 bi)":c.market_cap>1e10?"Grande (US$ 10–100 bi)":c.market_cap>1e9?"Média (US$ 1–10 bi)":"Pequena (< US$ 1 bi)";
+const HM={raw:null,ts:0,built:false,k:{src:"top100",size:"cap",color:"24h",group:"sector"},groups:[],items:[],W:0,H:0,s:1,cam:{x:0,y:0,w:1,h:1},scope:null,filter:null,pin:null,pendingB:null};
+const lerp=(a,b,t)=>a+(b-a)*t;
+const lerpRect=(a,b,t)=>({x:lerp(a.x,b.x,t),y:lerp(a.y,b.y,t),w:lerp(a.w,b.w,t),h:lerp(a.h,b.h,t)});
+const hmBucket=(v,th)=>v==null||isNaN(v)?3:v<=-th[2]?0:v<=-th[1]?1:v<=-th[0]?2:v<th[0]?3:v<th[1]?4:v<th[2]?5:6;
+
+function note(t){const n=$("#hmNote");n.textContent=t||"";n.style.display=t?"block":"none"}
+async function loadHeat(){
+ try{
+  HM.raw=await api("/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=100&page=1&price_change_percentage=1h,24h,7d,30d");
+  HM.ts=Date.now();note("");try{localStorage.gp_hm=JSON.stringify({t:HM.ts,d:HM.raw})}catch{}
+ }catch{
+  if(!HM.raw){const c=j("gp_hm","null");if(c&&c.d){HM.raw=c.d;note("Dados salvos de "+new Date(c.t).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})+" · a API está limitando acessos, tentando de novo…")}else{HM.raw=DEMO;note("Dados de demonstração · a API está indisponível, tentando de novo…")}}
+  else note("Sem atualização agora · exibindo os últimos dados");
+  setTimeout(loadHeat,20000);
+ }
+ HM.built?hmUpdate():hmBuild();
+}
+function hmItems(){
+ const k=HM.k;let list=(HM.raw||[]).slice();
+ if(k.src==="top50")list=list.slice(0,50);
+ else if(k.src==="fav")list=list.filter(c=>favs.includes(c.id));
+ else if(k.src==="nostable")list=list.filter(c=>hmSector(c)!=="Stablecoins");
+ return list.map(c=>({c,v:+(k.size==="volume"?c.total_volume:c.market_cap)||0,ch:c[HMF[k.color]]})).filter(n=>n.v>0).sort((a,b)=>b.v-a.v);
+}
+const wr=(row,sum,side)=>{let mx=0,mn=Infinity;row.forEach(r=>{mx=Math.max(mx,r.a);mn=Math.min(mn,r.a)});const s2=side*side;return Math.max(s2*mx/(sum*sum),sum*sum/(s2*mn))};
+function squarify(nodes,x,y,w,h){
+ const total=nodes.reduce((a,n)=>a+n.v,0);if(!total||w<=0||h<=0)return;
+ const k=w*h/total,items=nodes.map(n=>({n,a:n.v*k}));let rect={x,y,w,h},i=0;
+ while(i<items.length){
+  const side=Math.min(rect.w,rect.h);let row=[items[i]],sum=items[i].a,worst=wr(row,sum,side),jj=i+1;
+  while(jj<items.length){const ns=sum+items[jj].a,nr=row.concat(items[jj]),nw=wr(nr,ns,side);if(nw>worst)break;row=nr;sum=ns;worst=nw;jj++}
+  const thick=sum/side;
+  if(rect.w>=rect.h){let yy=rect.y;row.forEach(it=>{const hh=it.a/thick;Object.assign(it.n,{x:rect.x,y:yy,w:thick,h:hh});yy+=hh});rect={x:rect.x+thick,y:rect.y,w:Math.max(0,rect.w-thick),h:rect.h}}
+  else{let xx=rect.x;row.forEach(it=>{const ww=it.a/thick;Object.assign(it.n,{x:xx,y:rect.y,w:ww,h:thick});xx+=ww});rect={x:rect.x,y:rect.y+thick,w:rect.w,h:Math.max(0,rect.h-thick)}}
+  i=jj;
+ }
+}
+function hmBuild(){
+ const st=$("#hmStage");if(!HM.raw)return;
+ const W=st.clientWidth,H=st.clientHeight;if(W<50||H<50)return;
+ HM.W=W;HM.H=H;HM.built=true;
+ let items=hmItems();const k=HM.k,map=new Map(),fullKey=items.map(n=>n.c.id).join();
+ $("#hmMsg").style.display=items.length?"none":"grid";
+ $("#hmMsg").textContent=k.src==="fav"?"Nenhum favorito ainda. Marque ★ na tabela de Mercado do painel.":"Sem dados para exibir.";
+ items.forEach(n=>{n.g=k.group==="sector"?hmSector(n.c):k.group==="tier"?hmTier(n.c):"Todos";
+  if(!map.has(n.g))map.set(n.g,{name:n.g,v:0,kids:[]});const g=map.get(n.g);g.v+=n.v;g.kids.push(n)});
+ let groups=[...map.values()].sort((a,b)=>b.v-a.v);
+ const only=HM.scope&&groups.find(g=>g.name===HM.scope);
+ if(only){groups=[only];Object.assign(only,{x:0,y:0,w:W,h:H})}else HM.scope=null; // setor aberto: ocupa a tela inteira
+ if(!only)squarify(groups,0,0,W,H);else items=only.kids;
+ groups.forEach((g,gi)=>{
+  const none=k.group==="none"||!!only,hh=!none&&g.h>40&&g.w>90?24:0,pad=none?0:3;g.hh=hh;
+  squarify(g.kids,g.x+pad,g.y+pad+hh,g.w-2*pad,g.h-2*pad-hh);
+  g.kids.forEach(n=>n.gi=gi);
+ });
+ HM.groups=groups;HM.items=items;HM.key=fullKey;
+ $("#hmLayer").innerHTML=groups.map((g,gi)=>`<div class="hg" data-g="${gi}" style="left:${g.x}px;top:${g.y}px;width:${g.w}px;height:${g.h}px"><div class="hgt" data-g="${gi}" style="height:${g.hh}px"></div></div>`).join("")
+  +items.map((n,i)=>{const m=Math.min(n.w,n.h);return `<div class="ht${HM.noAnim?" noa":""}" data-i="${i}" style="left:${n.x}px;top:${n.y}px;width:${n.w}px;height:${n.h}px;font-size:${clamp(m*.2,7,26)}px;--ls:${clamp(m*.34,9,38)}px;animation-delay:${Math.min(i,60)*8}ms"></div>`}).join("");
+ const els=$$("#hmLayer .ht");items.forEach((n,i)=>n.el=els[i]);
+ hmPaint();
+ HM.cam={x:0,y:0,w:W,h:H};HM.tgt={...HM.cam};
+ if(HM.pendingB!=null){HM.filter=HM.pendingB;HM.pendingB=null}
+ hmLegend();hmFilter();applyCam();
+}
+function hmPaint(){
+ const th=HMTH[HM.k.color];
+ HM.groups.forEach((g,gi)=>{let s=0,t=0;g.kids.forEach(n=>{if(n.ch!=null&&!isNaN(n.ch)){s+=n.ch*n.v;t+=n.v}});g.ch=t?s/t:0;
+  const h=$(`#hmLayer .hgt[data-g="${gi}"]`);if(h)h.innerHTML=g.hh?`<span>${esc(g.name)}</span><i>›</i><b class="${cls(g.ch)}">${pct(g.ch)}</b>`:""});
+ HM.items.forEach(n=>{
+  const b=hmBucket(n.ch,th),el=n.el;if(!el)return;
+  n.b=b;el.style.background=BCOL[b];
+  const sym=esc((n.c.symbol||"").toUpperCase());
+  const html=(n.c.image?`<img class="l" src="${esc(n.c.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<span class=\\'l\\'>${sym[0]||""}</span>'">`:`<span class="l">${sym[0]||""}</span>`)+`<b class="s">${sym}</b><span class="p">${pct(n.ch)}</span>`;
+  if(el._h!==html){el._h=html;el.innerHTML=html}
+ });
+ hmFilter();
+}
+function hmLegend(){
+ const th=HMTH[HM.k.color],L=["≤ −"+th[2]+"%","−"+th[1]+"%","−"+th[0]+"%","0%","+"+th[0]+"%","+"+th[1]+"%","≥ +"+th[2]+"%"];
+ $("#hmLegend").innerHTML=L.map((l,i)=>`<button type="button" data-b="${i}" class="${HM.filter===i?"on":""}" aria-label="Filtrar ${l}">${l}<i style="background:${BCOL[i]}"></i></button>`).join("");
+}
+function hmFilter(){
+ HM.items.forEach(n=>n.el&&n.el.classList.toggle("nohit",HM.filter!=null&&n.b!==HM.filter));
+ $$("#hmLegend button").forEach(b=>b.classList.toggle("on",+b.dataset.b===HM.filter));
+}
+function hmUpdate(){
+ if(!HM.built)return hmBuild();
+ const byId=new Map((HM.raw||[]).map(c=>[c.id,c]));
+ if(hmItems().map(n=>n.c.id).join()!==HM.key)return hmBuild();
+ HM.items.forEach(n=>{const c=byId.get(n.c.id);if(!c)return;const old=n.ch;n.c=c;n.ch=c[HMF[HM.k.color]];if(old!==n.ch&&n.el){n.el.classList.remove("flash");void n.el.offsetWidth;n.el.classList.add("flash")}});
+ hmPaint();
+}
+
+/* câmera */
+function applyCam(fast){
+ const c=HM.cam,W=HM.W,H=HM.H,s=Math.min(W/c.w,H/c.h),tx=W/2-(c.x+c.w/2)*s,ty=H/2-(c.y+c.h/2)*s;
+ HM.s=s;$("#hmLayer").style.transform=`translate(${tx}px,${ty}px) scale(${s})`;
+ if(fast)return;
+ for(const n of HM.items){const el=n.el;if(!el)continue;const w=n.w*s,h=n.h*s,lv=w>78&&h>58?3:w>40&&h>30?2:w>20&&h>16?1:0;if(el.dataset.lv!=lv)el.dataset.lv=lv}
+ hmFocus();
+}
+function hmFocus(){
+ const g=HM.scope?HM.groups[0]:null,cr=$("#crumb");
+ cr.hidden=!g;if(g)$("#hmCrumb").innerHTML=`Tudo <i style="opacity:.5">•</i> ${esc(g.name)} <span class="${cls(g.ch)}" style="font-weight:600">${pct(g.ch)}</span> <small style="color:var(--mut);font-weight:500">· ${g.kids.length} ativos</small>`;
+}
+const hmFull=()=>({x:0,y:0,w:HM.W,h:HM.H});
+function camTo(r,ms=600){
+ cancelAnimationFrame(HM.raf);const a={...HM.cam},t0=performance.now();HM.tgt={...r};
+ if(RMQ.matches)ms=0;
+ const step=n=>{const k=ms?clamp((n-t0)/ms,0,1):1,e=1-Math.pow(1-k,3);HM.cam=lerpRect(a,r,e);applyCam(k<1);if(k<1)HM.raf=requestAnimationFrame(step)};
+ HM.raf=requestAnimationFrame(step);
+}
+const RMQ=matchMedia("(prefers-reduced-motion: reduce)"),EASE="cubic-bezier(.65,0,.25,1)",MS=560;
+const fillT=g=>{const sx=HM.W/g.w,sy=HM.H/g.h;return `translate(${-g.x*sx}px,${-g.y*sy}px) scale(${sx},${sy})`};
+function hmZoomGroup(gi){
+ if(HM.zooming)return;
+ HM.pin=null;hmTipHide(true);cancelAnimationFrame(HM.raf);
+ const l=$("#hmLayer"),ms=RMQ.matches?0:MS;
+ if(gi>=0){ // entrar no setor: a câmera "mergulha" até o setor preencher a tela
+  const g=HM.groups[gi];if(!g)return;
+  if(HM.s>1.01){HM.cam=hmFull();applyCam(true)}
+  HM.zooming=true;const base=l.style.transform;
+  HM.items.forEach(n=>{if(n.gi!==gi&&n.el)n.el.style.opacity=0});
+  $$("#hmLayer .hg").forEach((e,i)=>{if(i!==gi)e.style.opacity=0});
+  const a=l.animate([{transform:base},{transform:fillT(g)}],{duration:ms,easing:EASE,fill:"forwards"});
+  a.finished.then(()=>{HM.scope=g.name;HM.noAnim=1;hmBuild();HM.noAnim=0;a.cancel();hmSave()}).catch(()=>{}).finally(()=>{HM.zooming=false});
+ }else{ // sair: o setor volta ao lugar dele e o resto reaparece
+  const name=HM.scope;HM.scope=null;HM.noAnim=1;hmBuild();HM.noAnim=0;hmSave();
+  const idx=HM.groups.findIndex(g=>g.name===name),g=HM.groups[idx];if(!g||!ms)return;
+  HM.zooming=true;
+  const a=l.animate([{transform:fillT(g)},{transform:l.style.transform}],{duration:ms,easing:EASE});
+  HM.items.forEach(n=>{if(n.gi!==idx&&n.el)n.el.animate([{opacity:0},{opacity:1}],{duration:ms,easing:EASE})});
+  $$("#hmLayer .hg").forEach((e,i)=>{if(i!==idx)e.animate([{opacity:0},{opacity:1}],{duration:ms,easing:EASE})});
+  a.finished.catch(()=>{}).finally(()=>{HM.zooming=false});
+ }
+}
+function hmZoomBy(f,px,py){
+ if(HM.zooming)return;
+ const c=HM.tgt||HM.cam,s2=clamp(HM.W/c.w*f,1,14),w=HM.W/s2,h=HM.H/s2;
+ let nx,ny;
+ if(px==null){nx=c.x+c.w/2-w/2;ny=c.y+c.h/2-h/2}
+ else{ // mantém o ponto sob o cursor fixo
+  const rx=px/HM.W,ry=py/HM.H;nx=c.x+rx*c.w-rx*w;ny=c.y+ry*c.h-ry*h}
+ 
+ camTo({x:clamp(nx,0,HM.W-w),y:clamp(ny,0,HM.H-h),w,h},300);
+}
+function hmResetZoom(){HM.pin=null;hmTipHide(true);camTo(hmFull(),450)}
+
+/* tooltip, cliques e arraste */
+function hmTipShow(n,x,y,pin){
+ const tip=$("#hmTip"),c=n.c,st=$("#hmStage"),f=k=>{const v=c[HMF[k]];return `<span class="${cls(v)}">${pct(v)}</span>`};
+ tip.innerHTML=`<div class="th">${c.image?`<img src="${esc(c.image)}" alt="" referrerpolicy="no-referrer">`:""}<div><b>${esc(c.name)}</b> <small>${esc((c.symbol||"").toUpperCase())}</small></div></div>
+ <div class="pr">${money(c.current_price)}</div>
+ <div class="r">1h <b>${f("1h")}</b></div><div class="r">24h <b>${f("24h")}</b></div><div class="r">7d <b>${f("7d")}</b></div><div class="r">30d <b>${f("30d")}</b></div>
+ <div class="r">Capitalização <b>${big(c.market_cap)}</b></div><div class="r">Volume 24h <b>${big(c.total_volume)}</b></div><div class="r">Setor <b>${esc(hmSector(c))}</b></div>
+ ${pin?`<a href="https://www.coingecko.com/pt-br/moedas/${encodeURIComponent(c.id)}" target="_blank" rel="noopener">Ver no CoinGecko ↗</a>`:""}`;
+ tip.classList.toggle("pin",!!pin);tip.style.display="block";
+ const w=tip.offsetWidth,h=tip.offsetHeight;
+ tip.style.left=clamp(x+16,8,st.clientWidth-w-8)+"px";tip.style.top=clamp(y+16,8,st.clientHeight-h-8)+"px";
+}
+function hmTipHide(force){if(HM.pin&&!force)return;HM.pin=null;$("#hmTip").style.display="none"}
+(function(){
+ const st=$("#hmStage");let drag=null;
+ const pos=e=>{const r=st.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+ st.addEventListener("pointermove",e=>{
+  if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+   if(!drag.moved&&Math.hypot(dx,dy)>5&&HM.s>1.02){drag.moved=true;st.classList.add("drag");cancelAnimationFrame(HM.raf);hmTipHide(true)}
+   if(drag.moved){const c=drag.cam;HM.cam={x:clamp(c.x-dx/HM.s,0,HM.W-c.w),y:clamp(c.y-dy/HM.s,0,HM.H-c.h),w:c.w,h:c.h};HM.tgt={...HM.cam};applyCam(true)}
+   return}
+  if(HM.pin||e.pointerType==="touch")return;
+  const t=e.target.closest&&e.target.closest(".ht");
+  if(t){const[x,y]=pos(e);hmTipShow(HM.items[+t.dataset.i],x,y,false)}else hmTipHide();
+ });
+ st.addEventListener("pointerleave",()=>hmTipHide());
+ st.addEventListener("pointerdown",e=>{if(e.target.closest(".tip"))return;drag={x:e.clientX,y:e.clientY,cam:{...HM.cam},moved:false}});
+ addEventListener("pointerup",e=>{
+  if(!drag)return;const d=drag;drag=null;st.classList.remove("drag");if(d.moved)applyCam();if(d.moved||!st.contains(e.target))return;
+  const th=e.target.closest(".hgt"),t=e.target.closest(".ht");
+  if(th&&th.dataset.g!=null){hmZoomGroup(+th.dataset.g);return}
+  if(t){const[x,y]=pos(e);HM.pin=null;hmTipShow(HM.items[+t.dataset.i],x,y,true);HM.pin=true;return}
+  if(!e.target.closest(".tip"))hmTipHide(true);
+ });
+ st.addEventListener("wheel",e=>{e.preventDefault();const[x,y]=pos(e);hmZoomBy(e.deltaY<0?1.25:.8,x,y)},{passive:false});
+ $("#hmBack").onclick=()=>hmZoomGroup(-1);
+ $("#hmIn").onclick=()=>hmZoomBy(1.6);$("#hmOut").onclick=()=>hmZoomBy(1/1.6);$("#hmReset").onclick=hmResetZoom;
+ $("#hmFull").onclick=()=>{const el=$("#wrap");document.fullscreenElement?document.exitFullscreen():el.requestFullscreen&&el.requestFullscreen()};
+ $("#hmLegend").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.b;HM.filter=HM.filter===i?null:i;hmFilter();hmSave()});
+ const set=(id,key)=>$("#"+id).addEventListener("change",e=>{HM.k[key]=e.target.value;if(key==="color")HM.filter=null;if(key==="group")HM.scope=null;HM.pin=null;hmTipHide(true);hmBuild();hmSave()});
+ set("hmSrc","src");set("hmSize","size");set("hmColor","color");set("hmGroup","group");
+ let rt;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(()=>{if(!HM.built)return hmBuild();if(Math.abs(st.clientWidth-HM.W)>2||Math.abs(st.clientHeight-HM.H)>2)hmBuild()},180)}).observe(st);
+ $("#hmShare").onclick=async()=>{hmSave();let m="Link copiado ✓";try{await navigator.clipboard.writeText(location.href)}catch{m="Copie o link na barra de endereços"}note(m);setTimeout(()=>note(""),1800)};
+})();
+
+/* visão salva no link (?src=&size=&color=&group=&g=&b=) */
+function hmSave(){
+ const u=new URL(location.href),sp=u.searchParams,D={src:"top100",size:"cap",color:"24h",group:"sector"};
+ for(const k in D){D[k]===HM.k[k]?sp.delete(k):sp.set(k,HM.k[k])}
+ HM.scope?sp.set("g",HM.scope):sp.delete("g");
+ HM.filter!=null?sp.set("b",HM.filter):sp.delete("b");
+ try{history.replaceState(null,"",u.pathname+(sp.toString()?"?"+sp.toString():""))}catch{}
+}
+(function(){
+ const p=new URLSearchParams(location.search),ok={src:["top100","top50","nostable","fav"],size:["cap","volume"],color:["1h","24h","7d","30d"],group:["sector","tier","none"]},sel={src:"hmSrc",size:"hmSize",color:"hmColor",group:"hmGroup"};
+ for(const k in ok){const v=p.get(k);if(v&&ok[k].includes(v)){HM.k[k]=v;$("#"+sel[k]).value=v}}
+ HM.scope=p.get("g");const b=p.get("b");HM.pendingB=b!=null&&/^[0-6]$/.test(b)?+b:null;
+})();
+detectProxy().then(()=>{loadHeat();setInterval(()=>{if(!document.hidden&&Date.now()-HM.ts>25000)loadHeat()},state.proxy&&state.proxy.keyed?15000:30000)});
+</script>
+</body>
+</html>

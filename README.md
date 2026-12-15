@@ -1,4 +1,4 @@
-# Gecko Pulse
+# CoinGecko · Radar de mercado
 
 Radar de mercado cripto com dados da CoinGecko. A chave da API fica no servidor (`server.js`), nunca no navegador.
 

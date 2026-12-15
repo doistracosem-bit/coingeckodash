@@ -1,4 +1,4 @@
-// Gecko Pulse — servidor intermediário (Node 18+, sem dependências).
+// CoinGecko Radar — servidor intermediário (Node 18+, sem dependências).
 // Guarda a chave da CoinGecko no servidor, repassa só rotas permitidas e faz cache.
 const http = require("http");
 const fs = require("fs");
@@ -88,6 +88,9 @@ http.createServer(async (req, res) => {
     if (p === "/mapa" || p === "/mapa.html")
       return send(res, 200, fs.readFileSync(path.join(__dirname, "mapa.html")), "text/html; charset=utf-8", { "cache-control": "no-cache" });
 
+    const A = p.match(/^\/assets\/(coingecko-[a-z-]+\.svg)$/);
+    if (A) return send(res, 200, fs.readFileSync(path.join(__dirname, "assets", A[1])), "image/svg+xml", { "cache-control": "public, max-age=86400" });
+
     if (p === "/api/health") return send(res, 200, JSON.stringify({ ok: true, keyed: KEYED, plan: KEYED ? PLAN : "public" }), undefined, { "cache-control": "no-store" });
 
     if (p === "/api/fng") { // Medo e Ganância (alternative.me)
@@ -112,4 +115,4 @@ http.createServer(async (req, res) => {
 
     send(res, 404, '{"error":"not found"}');
   } catch { send(res, 500, '{"error":"server"}'); }
-}).listen(PORT, () => console.log(`Gecko Pulse em http://localhost:${PORT} · API ${KEYED ? "CoinGecko " + PLAN + " (chave no servidor)" : "pública (sem chave)"}`));
+}).listen(PORT, () => console.log(`CoinGecko Radar em http://localhost:${PORT} · API ${KEYED ? "CoinGecko " + PLAN + " (chave no servidor)" : "pública (sem chave)"}`));

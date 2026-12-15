@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mapa de calor cripto · Gecko Pulse</title>
+<title>Mapa de calor cripto · CoinGecko</title><link rel="icon" href="assets/coingecko-symbol.svg" type="image/svg+xml">
 <script>try{document.documentElement.dataset.theme=localStorage.gp_theme||"dark"}catch(e){}</script>
 <style>
 :root{--bg:#030807;--side:#07110e;--card:rgba(255,255,255,.03);--card2:rgba(255,255,255,.07);--line:rgba(110,255,200,.14);--tx:#eef6f2;--mut:#8aa097;--acc:#2ee6a6;--accbg:rgba(46,230,166,.12);--up:#2ee6a6;--down:#ff6b7a;--stage:#0a0f0d;--gap:#0a0f0d;--gt:#c3d0ca}
@@ -17,7 +17,8 @@ button{cursor:pointer}
 .up{color:var(--up)}.down{color:var(--down)}
 
 .top{display:flex;align-items:center;gap:14px;padding:10px 18px;flex:none}
-.logo{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--acc),#2d9cdb);display:grid;place-items:center;color:#04140e;font-weight:900;flex:none}
+.logo{display:flex;align-items:center;flex:none}.logo img{height:28px;width:auto;display:block}
+.lg-l{display:none!important}[data-theme=light] .lg-l{display:block!important}[data-theme=light] .lg-d{display:none!important}
 .top h1{font-size:22px;font-weight:700;margin:0;letter-spacing:-.01em}
 .top .sp{flex:1}
 .back{padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card2);font-weight:700;font-size:13px;transition:.2s;white-space:nowrap}
@@ -78,7 +79,7 @@ button{cursor:pointer}
 </head>
 <body>
 <header class="top">
- <a class="logo" href="./" aria-label="Gecko Pulse">G</a>
+ <a class="logo" href="./" aria-label="CoinGecko"><img class="lg-d" src="assets/coingecko-on-dark.svg" alt="CoinGecko"><img class="lg-l" src="assets/coingecko-on-light.svg" alt="CoinGecko"></a>
  <h1>Mapa de calor cripto</h1>
  <span class="sp"></span>
  <button class="ib2" id="theme" type="button" aria-label="Alternar tema" title="Alternar tema">◐</button>

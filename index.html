@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gecko Pulse · Radar de mercado</title>
+<title>CoinGecko · Radar de mercado</title><link rel="icon" href="assets/coingecko-symbol.svg" type="image/svg+xml">
 <script>try{document.documentElement.dataset.theme=localStorage.gp_theme||"dark"}catch(e){}</script>
 <style>
 :root{--bg:#030807;--side:#07110e;--card:rgba(255,255,255,.03);--card2:rgba(255,255,255,.055);--line:rgba(110,255,200,.10);--tx:#eef6f2;--mut:#8aa097;--acc:#2ee6a6;--acc2:#1fbf86;--accbg:rgba(46,230,166,.12);--up:#2ee6a6;--down:#ff6b7a;--upbg:rgba(46,230,166,.14);--downbg:rgba(255,107,122,.15);--orange:#ff8a1f;--r:18px;--glow:rgba(46,230,166,.10)}
@@ -17,7 +17,8 @@ button{cursor:pointer}
 
 /* ---------- menu em pílula ---------- */
 .pill-nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:2px;padding:5px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--side) 68%,transparent);backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 12px 40px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.03);max-width:calc(100vw - 16px)}
-.pill-nav .logo{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--acc),#2d9cdb);display:grid;place-items:center;color:#04140e;font-weight:900;margin-right:4px;flex:none}
+.pill-nav .logo{display:flex;align-items:center;margin:0 8px 0 6px;flex:none}.pill-nav .logo img{height:24px;width:auto;display:block}
+.lg-l{display:none!important}[data-theme=light] .lg-l{display:block!important}[data-theme=light] .lg-d{display:none!important}
 .pill-nav nav{display:flex;gap:2px;min-width:0;flex:0 1 auto;overflow-x:auto;scrollbar-width:none}.pill-nav nav::-webkit-scrollbar{display:none}
 .pill-nav nav a{padding:8px 14px;border-radius:999px;color:var(--mut);font-weight:600;font-size:13px;white-space:nowrap;transition:.25s}
 .pill-nav nav a:hover{color:var(--tx)}
@@ -215,7 +216,7 @@ dialog p{color:var(--mut);font-size:13px}
 }
 @media(max-width:1000px){.kpis{grid-template-columns:1fr 1fr}.two,.three{grid-template-columns:1fr}}
 @media(max-width:760px){
- .pill-nav{top:8px;padding:4px}.pill-nav .logo{display:none}.pill-nav nav a{padding:7px 10px;font-size:12px}
+ .pill-nav{top:8px;padding:4px}.pill-nav .logo{margin:0 2px 0 4px}.pill-nav .logo img{height:17px}.pill-nav nav a{letter-spacing:-.01em}.pill-nav nav a{padding:7px 10px;font-size:12px}
  .pill-nav select{padding:0 4px}
  .pill-nav .sep,.nsearch{display:none}
  main{padding:0 12px}.hero-in{padding-top:17vh}
@@ -227,7 +228,7 @@ dialog p{color:var(--mut);font-size:13px}
 </head>
 <body>
 <header class="pill-nav">
- <a class="logo" href="#top" aria-label="Gecko Pulse">G</a>
+ <a class="logo" href="#top" aria-label="CoinGecko"><img class="lg-d" src="assets/coingecko-on-dark.svg" alt="CoinGecko"><img class="lg-l" src="assets/coingecko-on-light.svg" alt="CoinGecko"></a>
  <nav id="nav" aria-label="Navegação principal">
   <a href="#visao" class="on">Visão geral</a><a href="#ativos">Mercado</a><a href="mapa.html">Mapa de calor</a><a href="#ferramentas">Ferramentas</a><a href="#carteira">Carteira</a><a href="#explorar">Explorar</a>
  </nav>
@@ -363,7 +364,7 @@ dialog p{color:var(--mut);font-size:13px}
 </section>
 
 <footer>
- <span>Gecko Pulse · Projeto de hackathon · Dados: CoinGecko</span>
+ <span>CoinGecko · Radar de mercado · Dados: <a href="https://www.coingecko.com/?utm_source=radar&utm_medium=referral" target="_blank" rel="noopener" style="text-decoration:underline">CoinGecko</a></span>
  <div class="status"><span id="apiTx"></span><button class="btn" id="openCfg2" type="button">Conectar API</button></div>
 </footer>
 

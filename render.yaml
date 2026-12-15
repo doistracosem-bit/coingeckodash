@@ -1,9 +1,9 @@
-services:
+﻿services:
   - type: web
-    name: gecko-pulse
+    name: coingecko-radar
     runtime: node
     plan: free
-    buildCommand: echo "sem dependências"
+    buildCommand: echo "sem dependÃªncias"
     startCommand: node server.js
     healthCheckPath: /api/health
     envVars:
@@ -12,6 +12,7 @@ services:
       - key: CG_PLAN
         value: demo        # troque para "pro" se sua chave for do plano pago
       - key: CG_API_KEY
-        sync: false        # o Render pede o valor no painel; não fica no repositório
+        sync: false        # o Render pede o valor no painel; nÃ£o fica no repositÃ³rio
       - key: RATE_LIMIT
         value: "120"
+

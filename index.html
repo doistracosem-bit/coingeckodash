@@ -60,7 +60,10 @@ button{cursor:pointer}
 [data-theme=light] .hero-live>span{background:#fff;border-color:var(--line);color:var(--mut);box-shadow:0 4px 18px rgba(11,26,20,.06)}
 [data-theme=light] .hero-live b{color:var(--tx)}
 [data-theme=light] .cta{background:#0b1a14;color:#f1fff9;box-shadow:0 8px 30px rgba(11,26,20,.25),0 0 40px rgba(14,159,115,.3)}
-[data-theme=light] .gate .cta{background:#f1fff9;color:#04140e}
+[data-theme=light] .gate{background:var(--bg);color:var(--tx)}
+[data-theme=light] .gate::before{background:radial-gradient(50% 50% at 50% 50%,rgba(14,159,115,.28),transparent 70%)}
+[data-theme=light] .cta.ghost{background:#fff;color:var(--tx);box-shadow:0 0 0 1px var(--line),0 4px 18px rgba(11,26,20,.06)}
+[data-theme=light] .cta.ghost:hover{background:#f1f5f3}
 .cta{display:inline-flex;gap:9px;align-items:center;padding:13px 28px;border-radius:999px;background:#f1fff9;color:#04140e;font-weight:700;border:0;box-shadow:0 0 0 1px rgba(255,255,255,.6),0 0 44px rgba(46,230,166,.45);transition:.35s;opacity:0;animation:fade 1s 1.15s forwards}
 .cta:hover{transform:translateY(-2px);box-shadow:0 0 0 1px #fff,0 0 70px rgba(46,230,166,.75)}
 .cta.ghost{background:rgba(255,255,255,.06);color:#eef6f2;box-shadow:0 0 0 1px rgba(255,255,255,.18)}
@@ -663,11 +666,12 @@ function drawRise(){
  rx.clearRect(0,0,W,H);
  if(!RM&&parts.length<260)for(let k=0;k<3;k++){const a=Math.random()*Math.PI*2,rr=Math.sqrt(Math.random())*W*.17;
   parts.push({x:W/2+Math.cos(a)*rr,y:H*.86,vy:(.3+Math.random()*1.1)*d,vx:(Math.random()-.5)*.25*d,l:0,m:140+Math.random()*160,s:(.8+Math.random()*1.8)*d})}
- rx.fillStyle="#5dffc4";
+ const LT=document.documentElement.dataset.theme==="light";
+ rx.fillStyle=LT?"#0e9f73":"#5dffc4";
  for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.l++;p.y-=p.vy;p.x+=p.vx+Math.sin((p.l+p.m)/38)*.18*d;const k=p.l/p.m;
   if(k>=1){parts.splice(i,1);continue}rx.globalAlpha=Math.sin(k*Math.PI)*.9;rx.fillRect(p.x,p.y,p.s,p.s)}
  rx.globalAlpha=1;
- const g=rx.createLinearGradient(0,0,W,0);g.addColorStop(0,"transparent");g.addColorStop(.5,"rgba(46,230,166,.55)");g.addColorStop(1,"transparent");
+ const g=rx.createLinearGradient(0,0,W,0);g.addColorStop(0,"transparent");g.addColorStop(.5,LT?"rgba(14,159,115,.6)":"rgba(46,230,166,.55)");g.addColorStop(1,"transparent");
  rx.fillStyle=g;rx.fillRect(0,H*.86,W,d);
 }
 
